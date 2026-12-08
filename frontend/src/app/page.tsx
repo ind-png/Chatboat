@@ -120,7 +120,7 @@ export default function LandingPage() {
               A Saarthi security reminder
             </div>
             <p className="text-lg font-extrabold leading-snug tracking-tight text-slate-950 sm:text-xl">
-              “Treat your password like your toothbrush. Don’t let anybody else use it.”
+             "Lock your screen when you step away—even a quick coffee break is enough time for curiosity."
             </p>
             <footer className="mt-2 text-[10px] font-semibold tracking-wide text-slate-600">
               — Saarthi

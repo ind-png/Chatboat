@@ -26,874 +26,190 @@ Please select the IT support category you need assistance with:
 • SAP ERP Issues
 ####################################################################MAIN LIST ENDED#############################################################
 
-
-
-######################################################################HARDWARE ISSUES#########################################################
+######################################################################HARDWARE ISSUES###############################################################
+[TRIGGERS]
+hardware issue, hardware issues, hardware menu, hardware help, hardware support
+[ANSWER]
+Please select the Hardware Issue you need assistance with:
+- Computer Running Slow
+- Monitor No Signal
+- PC Won't Turn On
+- Mouse Not Working
+- Keyboard Issue
 
 [TRIGGERS]
-Hardware Issues, hardware, hardware issues, hardware help, hardware menu
+slow pc, computer freezing, slow performance, taking too long, lagging, system slow, computer running slow
 [ANSWER]
-Please select the Hardware Issue you are facing:
-• Power Issues
-• Computer or Laptop Not Turning On
-• No Display or Black Screen
-• Keyboard or Mouse Not Working
-• Overheating or Loud Fan Noise
-• Startup Beep Sound or RAM Error
-• Hard Drive Not Detected
-• No Audio or Headphone Jack Not Working
-• Wi-Fi Adapter Missing or Not Working
-• Battery Not Charging
-• USB Port Not Working
-#######################################################################SUBLIST#############################################
-#POWER ISSUES
-######################################################################POWER ISSUES LIST####################################
-[TRIGGERS]
-Power Issues, power issue, power issues, laptop power issue, pc dead, power problem, power
-[ANSWER]
-Please select the specific Power Issue you are facing:
-
-• Laptop Charging Port Loose or Not Working
-• Charger Adapter Light Blinking or OFF
-• Laptop Power Light Turns On Then Shut Down
-• Desktop PC No Power Light at All
-• Laptop Plugged In But Battery Not Charging
-
-
-######################################################################POWER ISSUES ANSWERS###############################
-[TRIGGERS]
-Laptop Charging Port Loose or Not Working, loose charging port, charger socket loose, laptop pin issue
-[ANSWER]
-Troubleshooting steps for Loose Charging Port:
-
-• Inspect laptop charging port pin for physical bends
-• Plug charger gently without applying extra pressure
-• Connect charger to another wall socket directly
-• Check if charging LED light turns on when held at an angle
-• If port is broken contact IT support for socket repair
-
-
+Troubleshooting steps for Computer Running Slow:
+- Check C drive space (20% free space is required for normal operation)
+- Save your work and restart your computer
+- Check for too many background programs running or a system uptime that is too long
 
 [TRIGGERS]
-Charger Adapter Light Blinking or OFF, charger light blinking, adapter LED off, charger brick dead
+black screen, monitor not working, no signal, secondary screen blank, display issue, monitor no signal
 [ANSWER]
-Troubleshooting steps for Charger Adapter Issue:
-
-• Unplug power adapter from wall socket for 2 minutes
-• Check power cord connection between adapter and cable
-• Reconnect adapter directly to wall outlet without extension
-• Inspect cable wire for sharp bends or exposed copper  
-• If adapter light stays off replace power adapter via IT
-
-
+Troubleshooting steps for Monitor No Signal:
+- Check that the monitor is powered on and the display cable (HDMI or DisplayPort) is securely connected to both the monitor and your docking station or PC
+- Press Windows Key + P and ensure display mode is set to Extend or Duplicate
 
 [TRIGGERS]
-Laptop Power Light Turns On Then Shut Down, power light turns on then off, laptop auto shutdown on power on, laptop fan spins then stops
+computer dead, won't turn on, black screen, no power, laptop dead, pc won't turn on
 [ANSWER]
-Troubleshooting steps for Instant Shutdown Issue:
-
-• Unplug charger cable from laptop completely
-• Disconnect all external USB drives and mouse dongles
-• Press and hold power button down for 30 seconds
-• Reconnect charger cable only without USB devices
-• Press power button once to check normal boot
-• If laptop turns off instantly contact IT for thermal check
-
-
+Troubleshooting steps for PC Won't Turn On:
+- Ensure the computer is connected to a working power source
+- For Desktop: Check the Power Cord, SMPS Fan, Keyboard Num Lock light, and Display Cable; if still not ON, contact Team IT
+- For Laptop: Hold down the power button for 15-20 seconds to perform a hard reset, then press the power button once normally
 
 [TRIGGERS]
-Desktop PC No Power Light at All, desktop no power, cpu dead no light, desktop power button not working
+cursor not moving, mouse disconnected, wireless mouse issue, mouse not working
 [ANSWER]
-Troubleshooting steps for Desktop Power Issue:
-
-• Check CPU power cable behind cabinet is plugged in tightly
-• Switch off main wall socket power switch
-• Unplug power cable from CPU cabinet back
-• Press and hold CPU front power button for 30 seconds
-• Plug power cable back firmly and switch on main socket
-• If CPU fan does not spin contact IT for power supply check
-
-
+Troubleshooting steps for Mouse Not Working:
+- For a wireless mouse: Check the batteries and ensure the USB receiver is plugged into your computer, or try another USB port
+- For a wired mouse: Check the cable connection or try a different USB port
 
 [TRIGGERS]
-Laptop Plugged In But Battery Not Charging, plugged in not charging, battery percentage stuck, battery not increasing
+keyboard issue, keys not working, cannot type, keyboard disconnected
 [ANSWER]
-Troubleshooting steps for Plugged In Not Charging Issue:
-
-• Press Win + R on keyboard
-• Type devmgmt.msc and press Enter
-• Expand Batteries section dropdown
-• Right click Microsoft ACPI Control Method Battery
-• Click Uninstall device option
-• Shut down laptop completely from Start menu
-• Unplug charger cable and hold power button for 20 seconds
-• Reconnect charger and power on laptop to reload driver
+Troubleshooting steps for Keyboard Issue:
+- Try unplugging the keyboard and plugging it into a different USB port
+- For a wireless keyboard: Replace the batteries and toggle the power switch
+- If only the number pad is not working, press the Num Lock key
 
 
-######################################################################HARDWARE ANSWERS##############################################
+
+
+
+######################################################################SOFTWARE ISSUES###############################################################
 [TRIGGERS]
-Computer or Laptop Not Turning On, computer not turning on, laptop not turning on
+software issue, software issues, software menu, software help, software support
 [ANSWER]
-Troubleshooting steps for Power and Charging Issue:
-
-• Plug phone charger in socket to test power
-• Check adapter cable for cuts or damage
-• Unplug charger and all USB devices
-• Press and hold power button for 30 seconds
-• Reattach charger and press power button
-• Check if charger LED light turns on steady
-• Unplug desktop power cord from cabinet back
-• Press and hold desktop power button for 30 seconds
-• Plug power cord back in tightly and power on
-• If power light stays off contact IT support
-
-
-
+Please select the Software Issue you need assistance with:
+- Internet Issue
+- VPN Issue
+- Application Frozen / Not Responding
+- Gmail Problem
+- Blue Screen
+- Audio Not Working / No Sound
 
 [TRIGGERS]
-No Display or Black Screen, no display, black screen, monitor issue, monitor not working, screen flickering, blue light blinking but no display
+no internet, offline, cannot browse, network down, disconnected, website blocked, internet issue
 [ANSWER]
-Troubleshooting steps for No Display and Black Screen:
-
-• Check monitor power cable and turn on power button
-• Unplug HDMI or VGA cable from monitor and CPU
-• Re-plug display cable tightly at both ends
-• Press Win + Ctrl + Shift + B on keyboard together
-• Wait for screen flash and beep sound
-• Press Win + P on keyboard
-• Use down arrow key and press Enter to select main screen
-• If display stays black contact IT support
-
-
+Troubleshooting steps for Internet Issue:
+- No Internet: Check if the login portal is working
+- Cannot browse: Test in another browser and share a screenshot with Team IT
+- Network Down: Check Wi-Fi connection and connect to AXIS-Wireless if disconnected
+- Website blocked: Share a screenshot with Team IT
 
 [TRIGGERS]
-Keyboard or Mouse Not Working, keyboard not working, mouse not working, usb device not recognized, touch pad issue, trackpad not working
+vpn issue, vpn not connecting, vpn down, cannot connect vpn
 [ANSWER]
-Troubleshooting steps for Keyboard and Mouse Issue:
-
-• Unplug USB cable or wireless dongle
-• Plug into back USB port of CPU directly
-• Replace wireless mouse batteries with new ones
-• Turn bottom power switch to ON position
-• Press Win + R on keyboard
-• Type devmgmt.msc and press Enter
-• Navigate to Keyboards or Mice section
-• Right click your device name
-• Click Uninstall device
-• Restart computer to reload driver
-• If device remains dead contact IT support
-
-
+Troubleshooting steps for VPN Not Connecting:
+- Ensure you have an active internet connection first before connecting to VPN
+- If VPN still fails to connect, contact Team IT
 
 [TRIGGERS]
-Overheating or Loud Fan Noise, overheating, fan noise, laptop heating, cpu temperature high, loud fan, system turning off due to heat
+app frozen, program not responding, excel crashed, word frozen, force quit, application hung, application frozen
 [ANSWER]
-Troubleshooting steps for Overheating and Fan Noise:
-
-• Remove paper or cloth near air vents
-• Move laptop from bed or cushion to hard flat desk
-• Press Ctrl + Shift + Esc to open Task Manager
-• Click CPU column header to sort processes
-• Select high CPU process and click End Task
-• Press Win + R and type powercfg.cpl
-• Click Change plan settings
-• Click Change advanced power settings
-• Expand Processor power management
-• Change Maximum processor state from 100 to 95
-• If fan makes grinding noise contact IT support
-
-
+Troubleshooting steps for Application Frozen / Not Responding:
+- Right-click the Taskbar and open Task Manager
+- Select the frozen application from the list and click End Task, then reopen the application
+- If it still does not respond, contact Team IT
 
 [TRIGGERS]
-Startup Beep Sound or RAM Error, ram error, beep sound, continuous beep, memory error, startup beep
+gmail disconnected, gmail problem, gmail not loading, mail issue
 [ANSWER]
-Troubleshooting steps for Startup Beep Sounds:
-
-• Turn off PC and switch off main power plug
-• Remove CPU cabinet side panel cover
-• Push down RAM slot plastic latches on both ends
-• Pull out RAM memory stick gently
-• Clean gold contact pins using dry eraser
-• Insert RAM back into slot until latches click
-• Plug power cable back in and turn on PC
-• If beep sounds continue contact IT support
-
-
+Troubleshooting steps for Gmail Problem:
+- First check your internet connection
+- Refresh the Gmail tab using F5 or the browser refresh icon
 
 [TRIGGERS]
-Hard Drive Not Detected, hard drive crash, hdd crash, external hard drive not showing, hard disk error, ssd not detected
+blue screen, computer crashed, fatal error, restarted unexpectedly, system crash, bsod
 [ANSWER]
-Troubleshooting steps for Hard Drive and Storage Issue:
-
-• Plug external drive into blue USB 3.0 port directly
-• Press Win + R on keyboard
-• Type diskmgmt.msc and press Enter
-• Right click Offline drive disk and click Online
-• Right click drive volume letter
-• Click Change Drive Letter and Paths
-• Click Add and select drive letter E
-• Press Win + R, type cmd, press Ctrl + Shift + Enter
-• Type chkdsk E: /f and press Enter
-• If drive makes continuous clicking noise unplug immediately
-
-
+Troubleshooting steps for Blue Screen:
+- A blue screen indicates a hardware or driver error; the computer will automatically restart
+- Note down the stop code shown on the screen (for example, CRITICAL_PROCESS_DIED)
+- If this happens repeatedly during the day, contact Team IT
 
 [TRIGGERS]
-No Audio or Headphone Jack Not Working, no sound, audio issue, headphone jack not working, speaker issue, mic issue, microphone not working
+no sound, speakers not working, cannot hear anything, audio broken, audio not working / No Sound
 [ANSWER]
-Troubleshooting steps for Audio and Microphone Issue:
+Troubleshooting steps for Audio Not Working / No Sound:
+- Click the speaker icon in the bottom-right corner of the taskbar and make sure volume is not muted
+- Click the arrow next to the volume slider and select the correct output device (such as Headphones vs. Monitor Speakers)
 
-• Push audio jack cable completely into green port
-• Click Speaker icon in bottom right taskbar corner
-• Click arrow icon and select correct headphones
-• Press Win + R on keyboard
-• Type mmsys.cpl and press Enter
-• Right click headphones and click Set as Default
-• Open Windows Settings
-• Click Privacy and Security
-• Click Microphone option
-• Turn ON Allow apps to access your microphone
-
-
+######################################################################PRINTER ISSUES################################################################
+[TRIGGERS]
+printer issue, printer issues, printer menu, printer help, printer support
+[ANSWER]
+Please select the Printer Issue you need assistance with:
+- Printer Offline / Not Responding
+- Paper Jam
+- Paper Misfeed
+- Toner Error
+- Error Code
+- Light Printing / Printing Quality Issue
 
 [TRIGGERS]
-Wi-Fi Adapter Missing or Not Working, wifi missing, wifi adapter error, no wifi option, network card missing
+printer offline, printer not responding, print stuck, cannot print
 [ANSWER]
-Troubleshooting steps for Missing Wi-Fi Adapter:
-
-• Check laptop side switch or Fn + F2 keys
-• Press Win + A and turn Airplane Mode OFF
-• Press Win + R on keyboard
-• Type devmgmt.msc and press Enter
-• Expand Network adapters category
-• Right click Wi-Fi adapter
-• Click Uninstall device
-• Click Action menu at top toolbar
-• Click Scan for hardware changes
-• Restart computer completely
-
-
+Troubleshooting steps for Printer Offline / Not Responding:
+- Check that the printer power is turned on
+- Check the LAN cable connection
+- If the issue persists, contact Team IT
 
 [TRIGGERS]
-Battery Not Charging, laptop battery issue, battery discharging fast, plugged in not charging, battery dead
+paper jam, jammed paper, paper stuck in printer
 [ANSWER]
-Troubleshooting steps for Battery and Charging Issue:
-
-• Plug charger directly into main wall socket
-• Press Win + R on keyboard
-• Type devmgmt.msc and press Enter
-• Expand Batteries section
-• Right click Microsoft ACPI Control Method Battery
-• Click Uninstall device
-• Shut down laptop completely
-• Unplug charger cable from laptop
-• Hold power button down for 20 seconds
-• Plug charger back in and turn on laptop
-
-
+Troubleshooting steps for Paper Jam:
+- Contact an authorized member to safely remove the jammed paper
 
 [TRIGGERS]
-USB Port Not Working, usb port dead, front usb port issue, usb hub issue
+paper misfeed, paper feeding wrong
 [ANSWER]
-Troubleshooting steps for USB Port Failure:
-
-• Plug device into rear USB ports on CPU back panel
-• Press Win + R on keyboard
-• Type powercfg.cpl and press Enter
-• Click Change plan settings
-• Click Change advanced power settings
-• Expand USB settings option
-• Set USB selective suspend to Disabled
-• Press Win + R and type devmgmt.msc
-• Expand Universal Serial Bus controllers
-• Right click USB Root Hub and click Uninstall
-• Restart computer to reload ports
-
-#######################################################################SOFTWARE ISSUES########################################################
+Troubleshooting steps for Paper Misfeed:
+- Cancel the print job from the printer side
+- Check the page size and paper settings on your system
 
 [TRIGGERS]
-Software Issues, software, software issues, software help, software menu
+toner error, low toner, replace toner
 [ANSWER]
-Please select the Software Issue you are facing:
-
-• Blue Screen of Death (BSOD)
-• Windows Activation or License Expired
-• Antivirus or Security Warnings
-• MS Office or Outlook Crashing
-• Web Browser or SSL Certificate Error
-• VPN Connection Issue
-• File Corrupted or Cannot Open PDF or Excel
-• Windows Update Failed or Stuck
-• Software Installation Request
-• Application Stopped Working Error
-
-######################################################################SOFTWARE ANSWERS#########################################################
+Troubleshooting steps for Toner Error:
+- Contact an authorized member to install or replace the toner
 
 [TRIGGERS]
-Blue Screen of Death (BSOD), bsod, blue screen, blue screen of death, system crashed, stop code, windows crash
+printer error code, error code, printer fault code
 [ANSWER]
-Troubleshooting steps for Blue Screen of Death (BSOD):
-
-• Note down stop code error shown on screen
-• Unplug external USB hard drives and extra display cables
-• Press Win + R on keyboard
-• Type cmd and press Ctrl + Shift + Enter
-• Type sfc /scannow and press Enter
-• Wait for scan to reach 100 percent
-• Type DISM.exe /Online /Cleanup-image /Restorehealth
-• Press Enter and restart computer
-• If blue screen continues send stop code screenshot to IT
-
-
+Troubleshooting steps for Printer Error Code:
+- Contact an authorized member to check the error code and report it to Team IT
 
 [TRIGGERS]
-Windows Activation or License Expired, windows activation, license expired, activate windows error, product key invalid, office license expired
+light printing, printing quality issue, faded print, blurry print
 [ANSWER]
-Troubleshooting steps for Windows Activation:
+Troubleshooting steps for Light Printing / Printing Quality Issue:
+- Contact Team IT to log a printing quality complaint
 
-• Connect laptop to office Wi-Fi network or corporate VPN
-• Press Win + R on keyboard
-• Type cmd and press Ctrl + Shift + Enter
-• Type slmgr.vbs /ato and press Enter
-• Wait for activation success message box
-• Press Win + I to open Windows Settings
-• Click Update and Security
-• Click Activation option from left menu
-• Click Troubleshoot button
-
-
+######################################################################COMPUTER ISSUES###############################################################
+[TRIGGERS]
+computer issue, computer issues, computer menu, computer help, computer support
+[ANSWER]
+Please select the Computer Issue you need assistance with:
+- Slow Computer Performance
+- Wi-Fi Connection Issues
 
 [TRIGGERS]
-Antivirus or Security Warnings, antivirus blocking, antivirus error, firewall blocking, app blocked by security, malware alert
+slow computer performance, slow system, laggy computer, high background usage
 [ANSWER]
-Troubleshooting steps for Antivirus Security Block:
-
-• Take screenshot of blocked pop up alert window
-• Right click downloaded setup file
-• Click Properties option
-• Go to General tab bottom right
-• Check Unblock box option
-• Click Apply button and click OK
-• Open setup file again
-• If block remains attach screenshot to IT ticket
-
-
+Troubleshooting steps for Slow Computer Performance:
+- Check for too many background programs running and end unnecessary tasks in Task Manager
+- Check for low disk space and free up storage
 
 [TRIGGERS]
-MS Office or Outlook Crashing, outlook crashing, ms office error, excel freezing, word not responding, outlook not opening, ms teams not working
+wi-fi connection issues, wifi not connecting, wifi issue, no wifi
 [ANSWER]
-Troubleshooting steps for MS Office and Outlook Crashes:
-
-• Press Win + R on keyboard
-• Type outlook.exe /safe and press Enter
-• Click File menu at top left
-• Click Options and select Add-ins
-• Select COM Add-ins from Manage dropdown
-• Click Go button
-• Uncheck all third party add-in check boxes
-• Click OK and restart Outlook normally
-• Open Control Panel and click Programs and Features
-• Right click Microsoft 365 Apps and click Change
-• Click Quick Repair and click Repair button
-
-
-
-[TRIGGERS]
-Web Browser or SSL Certificate Error, ssl certificate error, web browser error, site security error, chrome error, edge error, website not loading
-[ANSWER]
-Troubleshooting steps for Web Browser SSL Errors:
-
-• Right click clock display in taskbar corner
-• Click Adjust date and time option
-• Turn ON Set time automatically switch
-• Click Sync now button
-• Open Chrome or Edge browser
-• Press Ctrl + Shift + Delete on keyboard
-• Select All time from time range dropdown
-• Check Cookies and Cached images boxes
-• Click Clear data button
-• Test site in Incognito mode using Ctrl + Shift + N
-
-
-
-[TRIGGERS]
-VPN Connection Issue, vpn connection, vpn error, vpn disconnecting, forticlient error, cisco vpn failed, vpn authentication failed
-[ANSWER]
-Troubleshooting steps for Corporate VPN Failure:
-
-• Disconnect VPN and check normal internet access
-• Press Win + R on keyboard
-• Type cmd and press Ctrl + Shift + Enter
-• Type ipconfig /flushdns and press Enter
-• Press Win + R and type ncpa.cpl
-• Right click virtual VPN adapter
-• Click Disable option
-• Wait 5 seconds, right click and click Enable
-• Check domain password expiry status
-• Approve mobile phone Authenticator push notification
-• Press Win + R, type services.msc, restart VPN service agent
-
-
-
-[TRIGGERS]
-File Corrupted or Cannot Open PDF or Excel, file corrupted, cannot open pdf, cannot open docx, cannot open excel, file format error
-[ANSWER]
-Troubleshooting steps for Corrupted File Recovery:
-
-• Right click file and select Properties
-• Check Unblock box at bottom right
-• Click Apply and click OK
-• Open Word or Excel application first
-• Click File menu at top left
-• Click Open and click Browse
-• Select damaged file with single click
-• Click arrow icon next to Open button
-• Click Open and Repair option
-• Click Repair button to recover data
-
-
-
-[TRIGGERS]
-Windows Update Failed or Stuck, windows update error, windows update failed, windows update stuck, feature update error
-[ANSWER]
-Troubleshooting steps for Windows Update Failures:
-
-• Press Win + R on keyboard
-• Type services.msc and press Enter
-• Right click Windows Update service
-• Click Stop option
-• Press Win + R on keyboard
-• Type C:\Windows\SoftwareDistribution and press Enter
-• Select all files using Ctrl + A and press Delete
-• Return to Services window
-• Right click Windows Update service and click Start
-• Open Windows Settings and run Update Troubleshooter
-
-
-
-[TRIGGERS]
-Software Installation Request, software installation, install software, need software install, admin permission software
-[ANSWER]
-Troubleshooting steps for Software Installation Requests:
-
-• Press Windows key on keyboard
-• Type Software Center and press Enter
-• Click Applications tab option
-• Select target software from list
-• Click Install button directly
-• Save custom installers in C:\Temp folder
-• Avoid entering wrong admin passwords on UAC prompt
-• Submit IT ticket for unlisted software requests
-
-
-
-[TRIGGERS]
-Application Stopped Working Error, app stopped working, program crashed, application error 0xc000007b, dll missing
-[ANSWER]
-Troubleshooting steps for Application Crashes and DLL Errors:
-
-• Download and install Visual C++ Redistributable packages
-• Open Control Panel and click Programs and Features
-• Click Turn Windows features on or off
-• Check .NET Framework 3.5 and 4.8 boxes
-• Click OK button
-• Press Win + R, type cmd, press Ctrl + Shift + Enter
-• Type sfc /scannow and press Enter
-• Press Win + R, type %appdata%, press Enter
-• Open target app folder and rename cache folder
-
-#######################################################################PRINTER ISSUES#########################################################
-
-[TRIGGERS]
-Printer Issues, printer, printer issues, printer help, scanner, scanner issues
-[ANSWER]
-Please select the Printer or Scanner Issue you are facing:
-
-• Printer Showing Offline or Not Responding
-• Paper Jam Issue
-• Print Job Stuck in Queue or Spooler Error
-• Poor Print Quality or Blurry or Faded Print
-• Scanner or Network Scanning Not Working
-• Low Toner or Cartridge Replacement
-• Printer Printing Blank Pages
-• Printer Driver Error
-• Double Sided Printing Not Working
-• Network Printer Not Found
-
-######################################################################PRINTER ANSWERS##########################
-
-[TRIGGERS]
-Printer Showing Offline or Not Responding, printer offline, printer not responding, network printer offline, printer disconnected
-[ANSWER]
-Troubleshooting steps for Printer Offline Issue:
-
-• Turn printer power switch OFF and ON
-• Check network cable LED light on printer back
-• Open Control Panel on computer
-• Click View devices and printers
-• Double click target printer icon
-• Click Printer menu at top left
-• Uncheck Use Printer Offline option
-• Uncheck Pause Printing option
-• Press Win + R, type cmd, and ping printer IP
-
-
-
-[TRIGGERS]
-Paper Jam Issue, paper jam, paper stuck in printer, printer jam error, printer jam issue, printer jam issues
-[ANSWER]
-Troubleshooting steps for Paper Jam Clearing:
-
-• Turn off printer main power switch
-• Unplug printer power cable from socket
-• Pull out paper tray 1 and tray 2
-• Pull jammed paper out gently using both hands
-• Open front cover door and remove toner
-• Remove paper scraps from inside roller area
-• Re-insert toner cartridge until it clicks
-• Close all printer doors and power on
-
-
-
-[TRIGGERS]
-Print Job Stuck in Queue or Spooler Error, print queue stuck, spooler error, clear print queue, print job not clearing
-[ANSWER]
-Troubleshooting steps for Stuck Print Queue:
-
-• Press Win + R on keyboard
-• Type cmd and press Ctrl + Shift + Enter
-• Type net stop spooler and press Enter
-• Type del /Q /F /S "%systemroot%\System32\Spool\Printers\*.*"
-• Press Enter to delete stuck print files
-• Type net start spooler and press Enter
-• Open Devices and Printers window
-• Double click printer icon
-• Click Printer menu and click Cancel All Documents
-
-
-
-[TRIGGERS]
-Poor Print Quality or Blurry or Faded Print, blurry print, faded print, lines on paper, print quality issue, streak on paper
-[ANSWER]
-Troubleshooting steps for Poor Print Quality:
-
-• Open printer front cover door
-• Remove toner cartridge carefully
-• Shake toner cartridge side to side 5 times
-• Insert toner cartridge back into printer
-• Open Control Panel and go to Devices and Printers
-• Right click printer and click Printing preferences
-• Change Paper Type setting to Heavyweight
-• Slide green corona wire tab back and forth 3 times
-
-
-
-[TRIGGERS]
-Scanner or Network Scanning Not Working, scanner not working, network scan error, cannot scan document, scanner offline, scan to folder failed
-[ANSWER]
-Troubleshooting steps for Scanner and Scan-to-Folder Errors:
-
-• Right click scan destination folder on PC
-• Click Properties option
-• Go to Sharing tab and click Advanced Sharing
-• Check Share this folder option
-• Click Permissions button and check Full Control
-• Open Control Panel and click Programs and Features
-• Click Turn Windows features on or off
-• Check SMB 1.0 or SMB Direct feature box
-• Click OK button and restart computer
-
-
-
-[TRIGGERS]
-Low Toner or Cartridge Replacement, toner low, cartridge empty, replace toner, ink low warning
-[ANSWER]
-Troubleshooting steps for Low Toner Replacement:
-
-• Open front door and read toner model label
-• Remove low toner cartridge from printer
-• Shake cartridge horizontally 5 times to free powder
-• Insert cartridge back to print urgent pages
-• Unbox new replacement toner cartridge
-• Pull plastic pull tape straight out from side
-• Remove orange plastic protective cover piece
-• Insert new toner cartridge until it clicks shut
-
-
-
-[TRIGGERS]
-Printer Printing Blank Pages, blank pages printing, printer outputs white paper, no ink on paper
-[ANSWER]
-Troubleshooting steps for Blank Pages Output:
-
-• Open front cover and extract toner cartridge
-• Check if orange protective shipping tape was removed
-• Open document print preview window
-• Check if text color is set to black font
-• Open Control Panel and click Devices and Printers
-• Right click printer and select Printing preferences
-• Run Head Cleaning process for inkjet printers
-• Re-insert toner tightly to engage drive gears
-
-
-
-[TRIGGERS]
-Printer Driver Error, printer driver error, driver unavailable, printer setup error
-[ANSWER]
-Troubleshooting steps for Printer Driver Failure:
-
-• Open Control Panel and click Devices and Printers
-• Click any printer icon once
-• Click Printer server properties on top toolbar
-• Click Drivers tab option
-• Select faulty printer driver from list
-• Click Remove button at bottom
-• Select Remove driver and driver package
-• Click OK button
-• Download driver setup file from official site
-• Run installer file as Administrator
-
-
-
-[TRIGGERS]
-Double Sided Printing Not Working, duplex printing error, double sided print issue, 2 sided print not working
-[ANSWER]
-Troubleshooting steps for Double-Sided Printing Issue:
-
-• Open Control Panel and click Devices and Printers
-• Right click printer icon and select Printer properties
-• Click Device Settings tab option
-• Scroll down to Installable Options section
-• Change Duplex Unit setting to Installed
-• Click Apply button and click OK
-• Right click printer and select Printing preferences
-• Open Layout tab option
-• Select Print on Both Sides option
-• Click OK button
-
-
-
-[TRIGGERS]
-Network Printer Not Found, network printer not found, add printer failed, IP printer error
-[ANSWER]
-Troubleshooting steps for Network Printer Search Error:
-
-• Press Win + I to open Windows Settings
-• Click Devices and click Printers and scanners
-• Click Add a printer or scanner button
-• Click The printer that I want isn't listed
-• Select Add a printer using IP address option
-• Click Next button
-• Set Device type dropdown to TCP/IP Device
-• Type printer IP address into field
-• Check Query printer and auto select driver
-• Click Next button to complete setup
-
-#######################################################################COMPUTER ISSUES########################################################
-
-[TRIGGERS]
-Computer Issues, computer, computer issues, system performance, pc issues
-[ANSWER]
-Please select the Computer or System Issue you are facing:
-
-• System Running Extremely Slow or Freezing
-• C Drive Storage Full
-• Virus or Malware Popups
-• Computer Automatically Restarting
-• System Time Resetting on Reboot
-• USB Drive Access Denied
-• Blue Screen or System Crash
-• Wi-Fi Disconnecting Frequently
-• High RAM Memory Usage
-• Desktop Icons Missing or Black Screen
-
-######################################################################COMPUTER ANSWERS#########################################
-
-[TRIGGERS]
-System Running Extremely Slow or Freezing, slow pc, computer slow, laptop lag, freezing, 100 percent disk usage, 100 percent cpu usage
-[ANSWER]
-Troubleshooting steps for Slow PC Performance:
-
-• Press Ctrl + Shift + Esc to open Task Manager
-• Check CPU Memory and Disk percentage numbers
-• Press Win + R on keyboard
-• Type services.msc and press Enter
-• Right click Connected User Experiences and Telemetry
-• Set Startup type to Disabled and click Stop
-• Press Win + R, type %temp%, press Enter, delete all files
-• Press Win + R, type temp, press Enter, delete all files
-• In Task Manager Startup tab disable unnecessary apps
-• Press Win + R, type cmd, press Ctrl + Shift + Enter
-• Type chkdsk C: /f and press Enter
-
-
-
-[TRIGGERS]
-C Drive Storage Full, c drive full, low disk space, clean c drive, storage running low
-[ANSWER]
-Troubleshooting steps for Low C: Drive Space:
-
-• Press Win + R on keyboard
-• Type cleanmgr and press Enter
-• Select Drive C: and click OK
-• Click Clean up system files button
-• Check Windows Update Cleanup and Temporary Files
-• Click OK button and click Delete Files
-• Open Windows Settings and click System
-• Click Storage option from left menu
-• Toggle Storage Sense switch to ON
-• Right click Downloads folder and click Properties
-• Click Location tab and change path to D: Drive
-
-
-
-[TRIGGERS]
-Virus or Malware Popups, virus, malware, popup ads, suspicious application, malware infection, ransomware alert
-[ANSWER]
-Troubleshooting steps for Malware Infection:
-
-• Unplug LAN network cable or disconnect Wi-Fi
-• Press Windows key and type Windows Security
-• Click Virus and threat protection
-• Click Scan options link
-• Select Windows Defender Offline scan
-• Click Scan now button and restart PC
-• Open Chrome or Edge browser settings
-• Click Extensions option
-• Click Remove on suspicious add-ons
-• Press Win + R, type msconfig, go to Services
-• Check Hide all Microsoft services box
-• Uncheck unknown third party services
-
-
-
-[TRIGGERS]
-Computer Automatically Restarting, automatic restart, system restarts automatically, computer rebooting continuously
-[ANSWER]
-Troubleshooting steps for Automatic System Restarts:
-
-• Press Win + R on keyboard
-• Type sysdm.cpl and press Enter
-• Click Advanced tab option
-• Under Startup and Recovery click Settings
-• Uncheck Automatically restart check box
-• Click OK button
-• Clean dust from CPU fan and air vents
-• Open Windows Settings
-• Click Update and Security
-• Click Pause updates for 7 days button
-
-
-
-[TRIGGERS]
-System Time Resetting on Reboot, time date wrong, time resetting, cmos battery issue, bios clock error
-[ANSWER]
-Troubleshooting steps for Time and Date Reset Issue:
-
-• Right click taskbar clock display
-• Click Adjust date and time
-• Toggle Set time automatically switch OFF and ON
-• Click Sync now button
-• Press Win + R on keyboard
-• Type cmd and press Ctrl + Shift + Enter
-• Type net stop w32time and press Enter
-• Type w32tm /unregister and press Enter
-• Type w32tm /register and press Enter
-• Type net start w32time and press Enter
-• Type w32tm /resync and press Enter
-• If time resets after power off contact IT to replace battery
-
-
-
-[TRIGGERS]
-USB Drive Access Denied, usb access denied, usb drive not showing, flash drive blocked, flash drive write protected
-[ANSWER]
-Troubleshooting steps for USB Access Denied:
-
-• Press Win + R on keyboard
-• Type rsop.msc and press Enter to check policies
-• Press Win + R and type regedit
-• Go to HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\StorageDevicePolicies
-• Double click WriteProtect key
-• Change Value data from 1 to 0 and click OK
-• Go to HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\USBSTOR
-• Double click Start key
-• Change Value data to 3 and click OK
-• Press Win + R and type diskmgmt.msc
-• Right click drive and assign drive letter
-
-
-
-[TRIGGERS]
-Blue Screen or System Crash, bsod, blue screen, system crash, computer crashing
-[ANSWER]
-Troubleshooting steps for Blue Screen or System Crash:
-
-• Note down stop code error shown on screen
-• Unplug external USB hard drives and extra display cables
-• Press Win + R on keyboard
-• Type cmd and press Ctrl + Shift + Enter
-• Type sfc /scannow and press Enter
-• Wait for scan to reach 100 percent
-• Type DISM.exe /Online /Cleanup-image /Restorehealth
-• Press Enter and restart computer
-• If blue screen continues send stop code screenshot to IT
-
-
-
-[TRIGGERS]
-Wi-Fi Disconnecting Frequently, wifi disconnecting, internet dropping, frequent wifi disconnect, network drops
-[ANSWER]
-Troubleshooting steps for Frequent Wi-Fi Disconnections:
-
-• Press Win + R on keyboard
-• Type devmgmt.msc and press Enter
-• Expand Network adapters category
-• Right click Wi-Fi adapter name
-• Click Properties option
-• Click Power Management tab
-• Uncheck Allow computer to turn off device
-• Click Advanced tab option
-• Change Roaming Aggressiveness value to Lowest
-• Press Win + R, type cmd, press Ctrl + Shift + Enter
-• Type netsh winsock reset and press Enter
-
-
-
-[TRIGGERS]
-High RAM Memory Usage, high ram usage, memory leak, ram full, memory usage high
-[ANSWER]
-Troubleshooting steps for High RAM Usage:
-
-• Press Ctrl + Shift + Esc to open Task Manager
-• Click Details tab option
-• Click Memory column header to sort high usage
-• Right click high RAM process and click End Task
-• Press Win + R and type services.msc
-• Right click SysMain service
-• Set Startup type to Disabled and click Stop
-• Press Win + R and type regedit
-• Go to HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Ndu
-• Double click Start key, change Value data to 4, click OK
-
-
-
-[TRIGGERS]
-Desktop Icons Missing or Black Screen, desktop icons missing, black desktop screen, taskbar missing, explorer crash
-[ANSWER]
-Troubleshooting steps for Missing Desktop Icons and Taskbar:
-
-• Right click empty desktop area
-• Hover over View menu option
-• Ensure Show desktop icons is checked
-• Press Ctrl + Shift + Esc to open Task Manager
-• Click File menu at top left
-• Click Run new task option
-• Type explorer.exe into box
-• Check Create task with admin privileges box
-• Click OK button to restore desktop
-• Press Win + R, type cmd, press Ctrl + Shift + Enter
-• Type sfc /scannow and press Enter
+Troubleshooting steps for Wi-Fi Connection Issues:
+- Ensure Airplane Mode is turned off
+- Turn your computer's Wi-Fi off and back on
+- Connect to your respective Wi-Fi network name
 
 #######################################################################SAP ISSUES#############################################################
 
@@ -910,7 +226,7 @@ Please select the SAP HANA category you need assistance with:
 [TRIGGERS]
  Basic Working of SAP HANA
  [ANSWER]
-Please select the SAP HANA category you need assistance with:
+Please select the Basic Working of SAP HANA you need assistance with:
 - What is sap hana
 - What is client in SAP
 - What is transaction code
@@ -1029,7 +345,7 @@ Troubleshooting steps for check your SAP HANA system and user status:
 [TRIGGERS]
 SAP HANA GUI Usage & Navigation
  [ANSWER]
-Please select the SAP HANA category you need assistance with:
+Please select the SAP HANA GUI Usage & Navigation you need assistance with:
 - How to login SAP
 - Change password of SAP
 - Add a Transaction Code to your SAP Favorites
@@ -1202,7 +518,7 @@ Troubleshooting steps for search for valid values in an SAP input field:
 [TRIGGERS]
 SAP HANA Shortcuts & Productivity	
  [ANSWER]
-Please select the SAP HANA category you need assistance with:
+Please select the SAP HANA Shortcuts & Productivity	 you need assistance with:
 - Review the essential SAP GUI keyboard shortcuts
 - Essential Command Field slash commands for fast navigation
 - Copy blocks of text or multiple cells in SAP GUI	
@@ -1356,7 +672,7 @@ Troubleshooting steps for review the shortcuts for switching between open SAP GU
 [TRIGGERS]
  SAP HANA Troubleshooting & Errors
  [ANSWER]
-Please select the SAP HANA category you need assistance with:
+Please select the SAP HANA Troubleshooting & Errors you need assistance with:
 - Export an SAP report to Microsoft Excel	
 - When the Export to Excel button is greyed out
 - When you receive an Authorization error in SAP HANA	
