@@ -199,6 +199,15 @@ Troubleshooting steps for Wi-Fi Connection Issue:
 - If several people are affected or the company network is unavailable, contact the IT Team. Do not reset shared network equipment.
 
 [TRIGGERS]
+internet not working, internet is not working, no internet access, internet connection not working, connected but no internet
+[ANSWER]
+Troubleshooting steps for Internet Not Working:
+- Check whether other websites load and whether another device can access the internet. If only one website is affected, note its address and error.
+- Make sure Airplane mode is off, then disconnect and reconnect to the approved Wi-Fi network. If available, test with a wired connection.
+- Restart your computer. Do not reset shared company network equipment.
+- If multiple devices or coworkers are affected, or the connection is still unavailable, contact the IT Team with the affected device and any error message.
+
+[TRIGGERS]
 laptop speakers not working, headphones no audio, microphone not working, mic not detected, audio device missing, sound is muted
 [ANSWER]
 Troubleshooting steps for Audio, Speaker, or Microphone Issue:
@@ -427,7 +436,16 @@ Troubleshooting steps for Application Sign-in or Access Denied:
 - If you see an account-lock, permission, or license message, contact the IT Team or application owner with the exact message.
 
 [TRIGGERS]
-office app not working, word excel outlook issue, microsoft 365 app error, teams not working, email app not syncing, file will not open, office or teams app problem, email not syncing
+email not syncing, email is not syncing, mail not syncing, emails not updating, gmail not syncing, outlook not syncing, email sync problem
+[ANSWER]
+Troubleshooting steps for Email Not Syncing:
+- Check that your internet connection works and that the mail app is not in Offline mode.
+- Refresh the inbox, then close and reopen the mail app. Check whether new messages appear in your company's approved webmail.
+- Confirm that the affected account is still signed in and note any sync or sign-in error. Do not share your password or verification code.
+- If the issue continues, contact the IT Team with the mail app name, affected account, and approximate time the sync stopped.
+
+[TRIGGERS]
+office app not working, word excel outlook issue, microsoft 365 app error, teams not working, file will not open, office or teams app problem
 [ANSWER]
 Troubleshooting steps for Office or Teams App Problem:
 - Close and reopen the affected app.
