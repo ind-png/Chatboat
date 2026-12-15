@@ -11,86 +11,93 @@ type UserSupportRule = {
   answer: string;
 };
 
+function parseKnowledgeBaseTxt(content: string, defaultFallback: string): { rules: UserSupportRule[]; fallback: string } {
+  const lines = content.split('\n');
+  const rules: UserSupportRule[] = [];
+  let fallback = defaultFallback;
+
+  let currentType: 'NONE' | 'TRIGGERS' | 'FALLBACK' = 'NONE';
+  let inAnswer = false;
+  let currentTriggers: string[] = [];
+  let currentAnswerLines: string[] = [];
+
+  const saveCurrent = () => {
+    if (currentType === 'TRIGGERS' && currentTriggers.length > 0 && currentAnswerLines.length > 0) {
+      const answer = currentAnswerLines.join('\n').trim();
+      if (answer) {
+        rules.push({ triggers: currentTriggers, answer });
+      }
+    } else if (currentType === 'FALLBACK' && currentAnswerLines.length > 0) {
+      fallback = currentAnswerLines.join('\n').trim();
+    }
+    currentTriggers = [];
+    currentAnswerLines = [];
+    inAnswer = false;
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+
+    if (/^\[TRIGGERS\]/i.test(line)) {
+      saveCurrent();
+      currentType = 'TRIGGERS';
+      inAnswer = false;
+      continue;
+    }
+
+    if (/^\[FALLBACK\]/i.test(line)) {
+      saveCurrent();
+      currentType = 'FALLBACK';
+      inAnswer = true;
+      continue;
+    }
+
+    if (/^\[ANSWER\]/i.test(line)) {
+      inAnswer = true;
+      continue;
+    }
+
+    // Ignore comment lines or divider lines starting with # or =
+    if (/^[#=]/.test(line)) {
+      continue;
+    }
+
+    if (currentType === 'TRIGGERS') {
+      if (!inAnswer) {
+        const parts = line.split(',').map((p) => p.trim()).filter(Boolean);
+        currentTriggers.push(...parts);
+      } else {
+        currentAnswerLines.push(rawLine);
+      }
+    } else if (currentType === 'FALLBACK') {
+      currentAnswerLines.push(rawLine);
+    }
+  }
+
+  saveCurrent();
+  return { rules, fallback };
+}
+
 function loadKnowledgeBaseTxt(): { rules: UserSupportRule[]; fallback: string } {
   const defaultFallback =
     "Welcome to Saarthi AI. What can I help you with today?";
 
   try {
-    let txtPath = path.join(process.cwd(), 'src', 'app', 'api', 'chat', 'user-support-answers.txt');
-    if (!fs.existsSync(txtPath)) {
-      txtPath = path.join(process.cwd(), 'frontend', 'src', 'app', 'api', 'chat', 'user-support-answers.txt');
-    }
-    if (!fs.existsSync(txtPath)) {
+    const chatDirectories = [
+      path.join(process.cwd(), 'src', 'app', 'api', 'chat'),
+      path.join(process.cwd(), 'frontend', 'src', 'app', 'api', 'chat'),
+    ];
+    const chatDirectory = chatDirectories.find((directory) =>
+      fs.existsSync(path.join(directory, 'user-support-answers.txt'))
+    );
+    if (!chatDirectory) {
       return { rules: [], fallback: defaultFallback };
     }
 
-    const content = fs.readFileSync(txtPath, 'utf-8');
-    const lines = content.split('\n');
-    const rules: UserSupportRule[] = [];
-    let fallback = defaultFallback;
-
-    let currentType: 'NONE' | 'TRIGGERS' | 'FALLBACK' = 'NONE';
-    let inAnswer = false;
-    let currentTriggers: string[] = [];
-    let currentAnswerLines: string[] = [];
-
-    const saveCurrent = () => {
-      if (currentType === 'TRIGGERS' && currentTriggers.length > 0 && currentAnswerLines.length > 0) {
-        const answer = currentAnswerLines.join('\n').trim();
-        if (answer) {
-          rules.push({ triggers: currentTriggers, answer });
-        }
-      } else if (currentType === 'FALLBACK' && currentAnswerLines.length > 0) {
-        fallback = currentAnswerLines.join('\n').trim();
-      }
-      currentTriggers = [];
-      currentAnswerLines = [];
-      inAnswer = false;
-    };
-
-    for (const rawLine of lines) {
-      const line = rawLine.trim();
-
-      if (/^\[TRIGGERS\]/i.test(line)) {
-        saveCurrent();
-        currentType = 'TRIGGERS';
-        inAnswer = false;
-        continue;
-      }
-
-      if (/^\[FALLBACK\]/i.test(line)) {
-        saveCurrent();
-        currentType = 'FALLBACK';
-        inAnswer = true;
-        continue;
-      }
-
-      if (/^\[ANSWER\]/i.test(line)) {
-        inAnswer = true;
-        continue;
-      }
-
-      // Ignore comment lines or divider lines starting with # or =
-      if (/^[#=]/.test(line)) {
-        continue;
-      }
-
-      if (currentType === 'TRIGGERS') {
-        if (!inAnswer) {
-          const parts = line.split(',').map((p) => p.trim()).filter(Boolean);
-          currentTriggers.push(...parts);
-        } else {
-          currentAnswerLines.push(rawLine);
-        }
-      } else if (currentType === 'FALLBACK') {
-        currentAnswerLines.push(rawLine);
-      }
-    }
-
-    saveCurrent();
-    return { rules, fallback };
+    const txtPath = path.join(chatDirectory, 'user-support-answers.txt');
+    return parseKnowledgeBaseTxt(fs.readFileSync(txtPath, 'utf-8'), defaultFallback);
   } catch (err) {
-    console.error("Error reading user-support-answers.txt:", err);
+    console.error("Error reading chat knowledge base:", err);
     return { rules: [], fallback: defaultFallback };
   }
 }
@@ -123,6 +130,32 @@ function normalizeSupportText(text: string): string {
     .replace(/[^a-z0-9\s]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+const supportStopWords = new Set(['a', 'an', 'and', 'are', 'for', 'in', 'is', 'it', 'my', 'of', 'the', 'to', 'with']);
+
+function getTriggerSimilarity(message: string, trigger: string): number {
+  const normalizeKeyword = (word: string) =>
+    word.length > 4 && word.endsWith('s') && !word.endsWith('ss')
+      ? word.slice(0, -1)
+      : word;
+  const messageWords = new Set(
+    message.split(' ')
+      .filter((word) => word.length > 2 && !supportStopWords.has(word))
+      .map(normalizeKeyword)
+  );
+  const triggerWords = new Set(
+    trigger.split(' ')
+      .filter((word) => word.length > 2 && !supportStopWords.has(word))
+      .map(normalizeKeyword)
+  );
+  const sharedWords = [...triggerWords].filter((word) => messageWords.has(word)).length;
+
+  if (sharedWords < 2 || messageWords.size === 0 || triggerWords.size === 0) {
+    return 0;
+  }
+
+  return sharedWords / Math.sqrt(messageWords.size * triggerWords.size);
 }
 
 function getUserAnswer(message: string, history?: { sender: string; text: string }[]): string {
@@ -256,10 +289,21 @@ function getUserAnswer(message: string, history?: { sender: string; text: string
   const bestMatch = matchingTriggers.find(({ trigger }) =>
     paddedInput.includes(` ${trigger} `)
   );
+  const similarMatch = matchingTriggers
+    .map((match) => ({
+      ...match,
+      similarity: getTriggerSimilarity(cleanInput, match.trigger),
+    }))
+    .filter((match) => match.similarity >= 0.45 && !/^please select\b/i.test(match.rule.answer.trim()))
+    .sort((a, b) => b.similarity - a.similarity || b.trigger.length - a.trigger.length)[0];
 
-  console.log(`[CHAT_MATCH] message="${message}" clean="${cleanInput}" matched_trigger="${bestMatch?.trigger || 'NONE'}"`);
+  const bestMatchIsSpecific = bestMatch
+    && bestMatch.trigger.split(' ')
+      .filter((word) => word.length > 2 && !supportStopWords.has(word)).length >= 2;
+  const matchedRule = bestMatchIsSpecific ? bestMatch : similarMatch || bestMatch;
+  console.log(`[CHAT_MATCH] message="${message}" clean="${cleanInput}" matched_trigger="${matchedRule?.trigger || 'NONE'}"`);
 
-  return bestMatch?.rule.answer || fallback;
+  return matchedRule?.rule.answer || fallback;
 }
 
 export async function POST(req: NextRequest) {

@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 from typing import List, Optional
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import ConfigDict
 from pydantic_settings import BaseSettings
@@ -65,7 +66,23 @@ def get_async_database_uri() -> str:
 
 
 def get_sync_database_uri() -> str:
-    return get_async_database_uri().replace("+asyncpg", "").replace("+aiosqlite", "")
+    database_uri = get_async_database_uri()
+    parsed = urlsplit(database_uri)
+    query = [
+        (key, value)
+        for key, value in parse_qsl(parsed.query, keep_blank_values=True)
+        if key not in {"prepared_statement_cache_size", "statement_cache_size"}
+    ]
+    clean_uri = urlunsplit(
+        (
+            parsed.scheme.replace("+asyncpg", "").replace("+aiosqlite", ""),
+            parsed.netloc,
+            parsed.path,
+            urlencode(query),
+            parsed.fragment,
+        )
+    )
+    return clean_uri
 
 
 def validate_production_settings() -> None:
