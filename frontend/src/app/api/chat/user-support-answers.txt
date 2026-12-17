@@ -31,7 +31,7 @@ Please select the IT support category you need assistance with:
 
 ######################################################################HARDWARE ISSUES###############################################################
 [TRIGGERS]
-hardware issue, hardware issues, hardware menu, hardware help, hardware support
+hardware issue, Hardware Issues, hardware menu, hardware help, hardware support
 [ANSWER]
 Please select the Hardware Issue category you need assistance with:
 - Power & Battery
@@ -42,16 +42,15 @@ Please select the Hardware Issue category you need assistance with:
 - Cooling & Performance
 
 [TRIGGERS]
-power & battery, power issue, power battery, battery menu
+Power & Battery, power issue, power battery, battery menu
 [ANSWER]
 Please select the Power & Battery question you need assistance with:
 - PC Won't Turn On
 - Battery Not Charging
 - Charger / Adapter Problem
-- Computer Shuts Down Unexpectedly
 
 [TRIGGERS]
-display & monitor, display issue menu, monitor issue menu
+Display & Monitor, display issue menu, monitor issue menu
 [ANSWER]
 Please select the Display & Monitor question you need assistance with:
 - Monitor No Signal
@@ -59,7 +58,7 @@ Please select the Display & Monitor question you need assistance with:
 - Second Monitor Not Detected
 
 [TRIGGERS]
-keyboard, mouse & usb, keyboard mouse usb, input device issue
+Keyboard, Mouse & USB, keyboard mouse usb, input device issue
 [ANSWER]
 Please select the Keyboard, Mouse & USB question you need assistance with:
 - Keyboard Not Working
@@ -68,7 +67,7 @@ Please select the Keyboard, Mouse & USB question you need assistance with:
 - USB Device or Dock Not Detected
 
 [TRIGGERS]
-wi-fi adapter & network, wifi adapter network, wireless connection menu
+Wi-Fi Adapter & Network, wifi adapter network, wireless connection menu
 [ANSWER]
 Please select the Wi-Fi Adapter & Network question you need assistance with:
 - Wi-Fi Cannot Connect
@@ -76,7 +75,7 @@ Please select the Wi-Fi Adapter & Network question you need assistance with:
 - Weak Wi-Fi Signal
 
 [TRIGGERS]
-audio & camera, audio camera hardware, sound device menu
+Audio & Camera, audio camera hardware, sound device menu
 [ANSWER]
 Please select the Audio & Camera question you need assistance with:
 - No Sound
@@ -84,61 +83,19 @@ Please select the Audio & Camera question you need assistance with:
 - Webcam Not Working
 
 [TRIGGERS]
-cooling & performance, cooling performance, fan issue menu
+Cooling & Performance, cooling performance, fan issue menu
 [ANSWER]
 Please select the Cooling & Performance question you need assistance with:
 - Computer Overheating
 - Fan Is Loud
 - Computer Running Slow
 
-[TRIGGERS]
-slow pc, computer freezing, slow performance, taking too long, lagging, system slow, computer running slow
-[ANSWER]
-Troubleshooting steps for Computer Running Slow:
-- Check C drive space (20% free space is required for normal operation)
-- Save your work and restart your computer
-- Check for too many background programs running or a system uptime that is too long
-
-[TRIGGERS]
-black screen, monitor not working, no signal, secondary screen blank, display issue, monitor no signal
-[ANSWER]
-Troubleshooting steps for Monitor No Signal:
-- Check that the monitor is powered on and the display cable (HDMI or DisplayPort) is securely connected to both the monitor and your docking station or PC
-- Press Windows Key + P and ensure display mode is set to Extend or Duplicate
-
-[TRIGGERS]
-computer dead, won't turn on, black screen, no power, laptop dead, pc won't turn on
-[ANSWER]
-Troubleshooting steps for PC Won't Turn On:
-- Ensure the computer is connected to a working power source
-- For Desktop: Check the Power Cord, SMPS Fan, Keyboard Num Lock light, and Display Cable; if still not ON, contact Team IT
-- For Laptop: Hold down the power button for 15-20 seconds to perform a hard reset, then press the power button once normally
-
-[TRIGGERS]
-cursor not moving, mouse disconnected, wireless mouse issue, mouse not working
-[ANSWER]
-Troubleshooting steps for Mouse Not Working:
-- For a wireless mouse: Check the batteries and ensure the USB receiver is plugged into your computer, or try another USB port
-- For a wired mouse: Check the cable connection or try a different USB port
-
-[TRIGGERS]
-keyboard issue, keys not working, cannot type, keyboard disconnected
-[ANSWER]
-Troubleshooting steps for Keyboard Issue:
-- Try unplugging the keyboard and plugging it into a different USB port
-- For a wireless keyboard: Replace the batteries and toggle the power switch
-- If only the number pad is not working, press the Num Lock key
-
-
-
-
-
 # Hardware guidance summarized from official Microsoft support resources:
 # https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c
 # https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40fb-671a-2535c7cd56c8
 
 [TRIGGERS]
-laptop not turning on, computer will not start, pc has no power, desktop won't boot, laptop won't boot, computer won't turn on, power button not working, computer dead, no power, computer will not turn on
+PC Won't Turn On, computer will not turn on, laptop not turning on, computer will not start, pc has no power, desktop won't boot, laptop won't boot, power button not working, computer dead, no power
 [ANSWER]
 Troubleshooting steps for PC Won't Turn On:
 - Confirm the power cable and adapter are firmly connected to a working outlet. Check for a charging light if your device has one.
@@ -146,13 +103,21 @@ Troubleshooting steps for PC Won't Turn On:
 - If there is no response, or you notice a burning smell, unusual heat, liquid damage, or a swollen battery, stop using it and contact Team IT. Do not open the computer or battery.
 
 [TRIGGERS]
-battery not charging, laptop not charging, plugged in not charging, charger not working, adapter issue, battery drains quickly, battery dies fast, charging light off, battery or charger problem
+battery not charging, laptop not charging, plugged in not charging, battery drains quickly, battery dies fast, charging light off
 [ANSWER]
 Troubleshooting steps for Battery Not Charging:
 - Check that the charger is connected at both ends and try a known-working outlet.
 - If available, check whether the device recognizes the adapter and battery in its power settings.
 - Do not use a damaged or unusually hot charger.
 - If charging still fails, contact the IT Team with the laptop model and any charging light or error message.
+
+[TRIGGERS]
+battery or charger problem, battery charger problem
+[ANSWER]
+Troubleshooting steps for Battery or Charger Problem:
+- Confirm the charger is firmly connected to the computer and outlet, and try another known-working outlet.
+- Check the charging indicator and look for visible cable or adapter damage. Stop using a damaged or unusually hot charger.
+- If the computer still does not recognize the charger, contact the IT Team with the computer model and any warning shown.
 
 [TRIGGERS]
 charger adapter problem, charger adapter issue, charging adapter not working, power adapter fault
@@ -172,31 +137,95 @@ Troubleshooting steps for Unexpected Computer Shutdown:
 - If shutdowns repeat, or the device is hot or damaged, stop using it and contact the IT Team.
 
 [TRIGGERS]
-monitor no signal, screen is black, external display not working, second monitor not detected, laptop screen blank, display not detected, monitor says no signal, computer screen not working, laptop screen is black, computer screen is black
+monitor no signal, no signal, monitor says no signal, external display not working
 [ANSWER]
-Troubleshooting steps for Monitor or Display Issue:
-- Check that the monitor is powered on and the video cable is firmly connected at both ends.
-- Use the monitor's correct input source, then press Windows+P and choose Duplicate or Extend.
-- If possible, test one cable or display connection at a time.
-- If the laptop screen itself stays blank, contact the IT Team.
+Troubleshooting steps for Monitor No Signal:
+- Confirm the monitor is powered on and its input source matches the connected cable.
+- Reseat the display cable at both ends, then press Windows+P and choose Duplicate or Extend.
+- If the monitor still shows no signal, contact the IT Team with the monitor and computer models.
 
 [TRIGGERS]
-keyboard not working, keys not typing, keyboard disconnected, mouse not working, mouse cursor stuck, touchpad not working, trackpad stopped, usb device not detected, usb device or dock not detected
+Laptop Screen Is Black, laptop screen is black, laptop screen blank, laptop display is black
 [ANSWER]
-Troubleshooting steps for Keyboard, Mouse, Touchpad, or USB Issue:
-- Reconnect the keyboard or mouse and try another USB port.
-- Check or replace batteries for wireless devices.
-- For a laptop touchpad, check whether its function-key toggle was switched off.
-- Do not install drivers from unofficial sites. If the device is still not detected or Windows asks for administrator permission, contact the IT Team.
+Troubleshooting steps for Laptop Screen Is Black:
+- Connect the laptop to power and raise screen brightness.
+- If an external monitor works but the laptop display stays black, save any available work and contact the IT Team.
+- Do not open the display or attempt hardware repairs.
 
 [TRIGGERS]
-wifi not working, wifi keeps disconnecting, wireless network issue, laptop cannot connect to wifi, no wifi connection, wifi signal weak, wireless keeps dropping, internet disconnected, wifi cannot connect, wifi keeps dropping, weak wifi signal
+second monitor not detected, second display not detected, external monitor not detected
 [ANSWER]
-Troubleshooting steps for Wi-Fi Connection Issue:
+Troubleshooting steps for Second Monitor Not Detected:
+- Confirm the monitor is powered on and set to the correct input.
+- Reseat the video cable and press Windows+P to select Extend or Duplicate.
+- If Windows still does not detect it, contact the IT Team with the dock and monitor models.
+
+[TRIGGERS]
+computer screen is black, computer screen black, desktop screen is black
+[ANSWER]
+Troubleshooting steps for Computer Screen Is Black:
+- Check that the monitor is powered on, connected to the computer, and using the correct input.
+- Press Windows+P and try Duplicate or Extend.
+- If the screen stays black, contact the IT Team. Do not open the computer or monitor.
+
+[TRIGGERS]
+keyboard not working, keyboard disconnected, keyboard issue, keys not working, keys not typing, cannot type
+[ANSWER]
+Troubleshooting steps for Keyboard Not Working:
+- Reconnect the keyboard or try another available USB port.
+- For a wireless keyboard, check the batteries and power switch.
+- If only the number pad is affected, check Num Lock.
+- Contact the IT Team if the keyboard remains unavailable.
+
+[TRIGGERS]
+mouse not working, mouse disconnected, cursor not moving, mouse cursor stuck, wireless mouse issue
+[ANSWER]
+Troubleshooting steps for Mouse Not Working:
+- For a wireless mouse, check its batteries and USB receiver, then try another USB port.
+- For a wired mouse, reconnect the cable or try another available port.
+- Contact the IT Team if the cursor still does not respond.
+
+[TRIGGERS]
+touchpad not working, trackpad stopped, laptop touchpad not working
+[ANSWER]
+Troubleshooting steps for Touchpad Not Working:
+- Check whether the laptop's touchpad function-key toggle was switched off.
+- Restart the computer and test the touchpad again.
+- If it remains unavailable or Windows requests administrator permission, contact the IT Team.
+
+[TRIGGERS]
+usb device or dock not detected, usb device not detected, usb port not working, usb drive not showing, external hard drive not detected, dock not working, docking station no display, device not recognized
+[ANSWER]
+Troubleshooting steps for USB Device or Dock Not Detected:
+- Reconnect the device and try another available port or cable.
+- If using a dock, check its power connection and reconnect it once.
+- Do not format a drive if Windows asks to do so, because that can erase data.
+- Contact the IT Team if the device remains undetected or Windows asks for administrator permission.
+
+[TRIGGERS]
+wi-fi cannot connect, Wi-Fi Cannot Connect, wifi cannot connect, laptop cannot connect to wifi, no wifi connection, wireless network issue
+[ANSWER]
+Troubleshooting steps for Wi-Fi Cannot Connect:
 - Check that Wi-Fi is on and Airplane mode is off.
 - Select the correct company network and reconnect. If permitted, forget that network and enter its password again.
 - Check whether another device can connect.
 - If several people are affected or the company network is unavailable, contact the IT Team. Do not reset shared network equipment.
+
+[TRIGGERS]
+wi-fi keeps disconnecting, wifi keeps disconnecting, wireless keeps dropping, wifi keeps dropping
+[ANSWER]
+Troubleshooting steps for Wi-Fi Keeps Disconnecting:
+- Confirm that the computer is connected to the approved company Wi-Fi network and Airplane mode is off.
+- Move closer to the access point and reconnect once.
+- If other people are also disconnected, contact the IT Team. Do not reset shared network equipment.
+
+[TRIGGERS]
+weak wi-fi signal, weak wifi signal, wifi signal weak
+[ANSWER]
+Troubleshooting steps for Weak Wi-Fi Signal:
+- Move closer to the approved company access point and check whether the signal improves.
+- Keep the computer away from physical obstructions where possible.
+- If the weak signal affects an area or multiple users, contact the IT Team.
 
 [TRIGGERS]
 internet not working, internet is not working, no internet access, internet connection not working, connected but no internet
@@ -208,30 +237,53 @@ Troubleshooting steps for Internet Not Working:
 - If multiple devices or coworkers are affected, or the connection is still unavailable, contact the IT Team with the affected device and any error message.
 
 [TRIGGERS]
-laptop speakers not working, headphones no audio, microphone not working, mic not detected, audio device missing, sound is muted
+no sound, laptop speakers not working, headphones no audio, sound is muted, audio not working
 [ANSWER]
-Troubleshooting steps for Audio, Speaker, or Microphone Issue:
-- Check the volume and mute controls.
-- Select the correct speaker, headset, or microphone in Windows sound settings and in the app being used.
-- Reconnect the device and check its cable or battery.
-- Do not install drivers from unofficial sites. If Windows does not detect the device or asks for administrator permission, contact the IT Team.
+Troubleshooting steps for No Sound:
+- Check that the volume is not muted and the correct output device is selected in Windows and the app.
+- Reconnect the speaker or headset and check its cable or battery.
+- Contact the IT Team if Windows does not detect the audio device or requests administrator permission.
 
 [TRIGGERS]
-computer overheating, laptop too hot, fan is loud, cooling fan noise, pc shuts down from heat, laptop fan not working
+microphone not working, mic not detected, microphone not detected
 [ANSWER]
-Troubleshooting steps for Computer Overheating or Fan Noise:
+Troubleshooting steps for Microphone Not Working:
+- Select the correct microphone in Windows sound settings and in the app being used.
+- Check the app's microphone permission and reconnect the headset or microphone.
+- Contact the IT Team if the device remains undetected or permission is managed by your organization.
+
+[TRIGGERS]
+computer overheating, laptop too hot, pc shuts down from heat, laptop fan not working
+[ANSWER]
+Troubleshooting steps for Computer Overheating:
 - Place the computer on a hard, unobstructed surface and make sure its air vents are not covered.
 - Save your work and close resource-heavy apps.
 - If it becomes unusually hot, shuts down repeatedly, or the fan stops, power it down and contact the IT Team.
 - Do not open or service the device yourself.
 
 [TRIGGERS]
-computer running slow, pc is slow, laptop is lagging, system freezes, computer keeps freezing, hardware performance issue
+fan is loud, cooling fan noise, computer fan noise, laptop fan is loud
 [ANSWER]
-Troubleshooting steps for Slow or Freezing Computer:
+Troubleshooting steps for Fan Is Loud:
+- Check that the computer is on a hard, unobstructed surface and its air vents are clear.
+- Save your work and close resource-heavy apps.
+- If the fan noise is sudden, the computer becomes unusually hot, or the fan stops, power it down and contact the IT Team.
+
+[TRIGGERS]
+computer running slow, pc is slow, laptop is lagging, slow pc, slow performance, taking too long, lagging, system slow, hardware performance issue
+[ANSWER]
+Troubleshooting steps for Computer Running Slow:
 - Save your work and restart the computer.
 - Close apps you are not using and check whether storage is nearly full.
 - If the computer remains slow or freezes repeatedly, contact the IT Team with when the problem started and any error message.
+
+[TRIGGERS]
+computer freezing, system freezes, computer keeps freezing, computer frozen, pc freezing
+[ANSWER]
+Troubleshooting steps for Computer Freezing:
+- Save your work if the computer still responds, then wait briefly to see whether it recovers.
+- If only one app is frozen, close that app using Task Manager and reopen it.
+- If the whole computer remains unresponsive or freezes repeatedly, contact the IT Team and describe when it happens.
 
 [TRIGGERS]
 webcam not working, camera not detected, laptop camera black screen, webcam has no picture, camera permission issue
@@ -241,15 +293,6 @@ Troubleshooting steps for Webcam or Camera Issue:
 - Check Windows camera privacy settings and the meeting app's selected camera, then reconnect any external webcam.
 - If a setting is managed by your organization or the camera remains unavailable, contact the IT Team.
 - Do not remove built-in hardware to troubleshoot.
-
-[TRIGGERS]
-usb port not working, usb drive not showing, external hard drive not detected, dock not working, docking station no display, device not recognized
-[ANSWER]
-Troubleshooting steps for USB, Storage, or Dock Issue:
-- Reconnect the device and try another available port or cable.
-- If using a dock, check its power connection and reconnect it once.
-- Do not format a drive if Windows asks to do so, because that can erase data.
-- If important files are on the device, it remains undetected, or Windows asks for administrator permission, contact the IT Team.
 
 ######################################################################SOFTWARE ISSUES###############################################################
 [TRIGGERS]
@@ -316,23 +359,7 @@ Please select the Security & Account Access question you need assistance with:
 windows errors, windows error menu, system error menu
 [ANSWER]
 Please select the Windows Error question you need assistance with:
-- Blue Screen or Stop Code
 - Software Error Message
-
-[TRIGGERS]
-vpn issue, vpn not connecting, vpn down, cannot connect vpn
-[ANSWER]
-Troubleshooting steps for VPN Not Connecting:
-- Ensure you have an active internet connection first before connecting to VPN
-- If VPN still fails to connect, contact Team IT
-
-[TRIGGERS]
-app frozen, program not responding, excel crashed, word frozen, force quit, application hung, application frozen
-[ANSWER]
-Troubleshooting steps for Application Frozen / Not Responding:
-- Right-click the Taskbar and open Task Manager
-- Select the frozen application from the list and click End Task, then reopen the application
-- If it still does not respond, contact Team IT
 
 [TRIGGERS]
 gmail disconnected, gmail problem, gmail not loading, mail issue
@@ -341,30 +368,22 @@ Troubleshooting steps for Gmail Problem:
 - First check your internet connection
 - Refresh the Gmail tab using F5 or the browser refresh icon
 
-[TRIGGERS]
-blue screen, computer crashed, fatal error, restarted unexpectedly, system crash, bsod
-[ANSWER]
-Troubleshooting steps for Blue Screen:
-- A blue screen indicates a hardware or driver error; the computer will automatically restart
-- Note down the stop code shown on the screen (for example, CRITICAL_PROCESS_DIED)
-- If this happens repeatedly during the day, contact Team IT
-
-[TRIGGERS]
-no sound, speakers not working, cannot hear anything, audio broken, audio not working / No Sound
-[ANSWER]
-Troubleshooting steps for Audio Not Working / No Sound:
-- Click the speaker icon in the bottom-right corner of the taskbar and make sure volume is not muted
-- Click the arrow next to the volume slider and select the correct output device (such as Headphones vs. Monitor Speakers)
-
 ################################################################ SOFTWARE REFERENCE ANSWERS ######################################################
 [TRIGGERS]
-application not responding, app is frozen, software keeps crashing, program crashed, app won't open, application closes, app stopped working, app crashing or not opening
+application frozen / not responding, app frozen, application frozen, application not responding, program not responding, word frozen, force quit, application hung, app is frozen
+[ANSWER]
+Troubleshooting steps for Application Frozen / Not Responding:
+- Wait briefly to see whether the application recovers, and save work if it responds.
+- If it remains frozen, use Task Manager to end only that application, then reopen it.
+- If it freezes repeatedly or unsaved work is at risk, contact the IT Team with the application name and any error.
+
+[TRIGGERS]
+app crashing or not opening, software keeps crashing, program crashed, excel crashed, app won't open, application closes, app stopped working
 [ANSWER]
 Troubleshooting steps for App Crashing or Not Opening:
-- Save any available work, close the app, and reopen it.
-- If it is still frozen, use Task Manager to end only that app and try again.
-- Restart Windows if the problem continues.
-- Record the app name and error message. Contact the IT Team if the issue persists or affects unsaved work.
+- Reopen the application and note any error message or when it closes.
+- Restart the computer if the problem continues.
+- If the app still crashes or will not open, contact the IT Team with the application name and exact error.
 
 [TRIGGERS]
 cannot install software, app installation failed, software install error, app won't install, cannot uninstall program, software update failed, need admin permission, install or uninstall software
@@ -412,7 +431,7 @@ Troubleshooting steps for Website Not Loading:
 - If only a company site is affected or a security warning appears, do not bypass the warning. Contact the IT Team with the site address and error.
 
 [TRIGGERS]
-computer blue screen, windows crashed, bsod, blue screen error, pc restarted unexpectedly, stop code
+blue screen or stop code, computer blue screen, windows crashed, bsod, blue screen error, pc restarted unexpectedly, stop code
 [ANSWER]
 Troubleshooting steps for Blue Screen or Stop Code:
 - Write down the stop code shown on the blue screen and note what was happening just before it appeared.
@@ -420,7 +439,7 @@ Troubleshooting steps for Blue Screen or Stop Code:
 - If this happens repeatedly, stop troubleshooting system files or drivers yourself and contact the IT Team with the stop code.
 
 [TRIGGERS]
-computer infected with virus, malware warning, suspicious pop up, ransomware message, clicked phishing link, antivirus alert, suspicious pop-up or malware warning
+virus or suspicious pop-up, computer infected with virus, malware warning, suspicious pop up, ransomware message, clicked phishing link, antivirus alert, suspicious pop-up or malware warning
 [ANSWER]
 Troubleshooting steps for Suspicious Pop-up or Malware Warning:
 - Do not open attachments, enter credentials, or pay a message demanding money.
@@ -428,12 +447,21 @@ Troubleshooting steps for Suspicious Pop-up or Malware Warning:
 - Do not delete evidence or install a second antivirus tool.
 
 [TRIGGERS]
-cannot sign in to app, application login failed, account locked, password not working, access denied software, software permission issue, application sign-in or access denied, account locked
+cannot sign in to app, application login failed, password not working, access denied software, software permission issue, application sign-in or access denied
 [ANSWER]
 Troubleshooting steps for Application Sign-in or Access Denied:
 - Check that you are using the correct company account and that Caps Lock is off.
 - Do not share your password or verification code here.
 - If you see an account-lock, permission, or license message, contact the IT Team or application owner with the exact message.
+
+[TRIGGERS]
+account locked, locked out of account, sign-in account locked, user account locked
+[ANSWER]
+Troubleshooting steps for Account Locked:
+- Stop repeated sign-in attempts so you do not extend a temporary lockout.
+- If the message gives a lockout time, wait for that period before trying again.
+- Use only your company's approved account-unlock or password-reset process. If it remains locked, contact the IT Team with the exact message.
+- Never share your password or verification code in chat.
 
 [TRIGGERS]
 email not syncing, email is not syncing, mail not syncing, emails not updating, gmail not syncing, outlook not syncing, email sync problem
@@ -462,13 +490,21 @@ Troubleshooting steps for Slow Software or Startup:
 - If the whole computer is affected, contact the IT Team with when the slowdown began.
 
 [TRIGGERS]
-software error message, dll missing, corrupted system file, app says file is damaged, program error code, software error or missing file
+software error or missing file, dll missing, corrupted system file, app says file is damaged
 [ANSWER]
 Troubleshooting steps for Software Error or Missing File:
 - Record the complete error text and the app name.
 - Restart the app and computer once if safe.
 - Do not download replacement DLL files or run repair commands from unknown websites.
 - Use the company's approved repair process. If it requires administrator permission or the issue continues, contact the IT Team.
+
+[TRIGGERS]
+software error message, program error code
+[ANSWER]
+Troubleshooting steps for Software Error Message:
+- Record the complete error text, any code, and the name of the affected application.
+- Restart the application once if safe and check whether the same message returns.
+- If it persists or requires administrator permission, contact the IT Team with those details.
 
 ######################################################################PRINTER ISSUES################################################################
 [TRIGGERS]
@@ -480,14 +516,6 @@ Please select the Printer Issue category you need assistance with:
 - Paper & Feed
 - Print Quality & Supplies
 - Scanning
-
-[TRIGGERS]
-printer offline, printer not responding, print stuck, cannot print
-[ANSWER]
-Troubleshooting steps for Printer Offline / Not Responding:
-- Check that the printer power is turned on
-- Check the LAN cable connection
-- If the issue persists, contact Team IT
 
 [TRIGGERS]
 connection & drivers, printer connection menu, printer setup menu
@@ -528,43 +556,12 @@ Please select the Scanning question you need assistance with:
 - Scanner Not Working
 - Scan to Computer Failed
 
-[TRIGGERS]
-paper jam, jammed paper, paper stuck in printer
-[ANSWER]
-Troubleshooting steps for Paper Jam:
-- Contact an authorized member to safely remove the jammed paper
-
-[TRIGGERS]
-paper misfeed, paper feeding wrong
-[ANSWER]
-Troubleshooting steps for Paper Misfeed:
-- Cancel the print job from the printer side
-- Check the page size and paper settings on your system
-
-[TRIGGERS]
-toner error, low toner, replace toner
-[ANSWER]
-Troubleshooting steps for Toner Error:
-- Contact an authorized member to install or replace the toner
-
-[TRIGGERS]
-printer error code, error code, printer fault code
-[ANSWER]
-Troubleshooting steps for Printer Error Code:
-- Contact an authorized member to check the error code and report it to Team IT
-
-[TRIGGERS]
-light printing, printing quality issue, faded print, blurry print
-[ANSWER]
-Troubleshooting steps for Light Printing / Printing Quality Issue:
-- Contact Team IT to log a printing quality complaint
-
 # Printer guidance summarized from official HP support resources:
 # https://support.hp.com/in-en
 # https://support.hp.com/in-en/drivers
 ################################################################ PRINTER REFERENCE ANSWERS ######################################################
 [TRIGGERS]
-printer offline, printer not responding, printer cannot be found, cannot print, printer not printing, printer disconnected, printer shows offline
+printer offline / not responding, printer offline, printer not responding, printer cannot be found, cannot print, printer not printing, printer disconnected, printer shows offline
 [ANSWER]
 Troubleshooting steps for Printer Offline or Not Responding:
 - Check that the printer is powered on and shows ready, then confirm the computer is using the correct printer.
@@ -573,12 +570,20 @@ Troubleshooting steps for Printer Offline or Not Responding:
 - If it remains offline, contact the IT Team with the printer name and any display message.
 
 [TRIGGERS]
-print job stuck, printer queue stuck, document stuck in queue, print queue not clearing, printer paused, print job will not print, print job stuck in queue
+print job stuck, printer queue stuck, document stuck in queue, print queue not clearing, print job will not print, print job stuck in queue
 [ANSWER]
 Troubleshooting steps for Print Job Stuck in Queue:
 - Open the Windows printer queue and cancel only your own stuck job.
 - Confirm the printer is not paused or set to offline, then send one small test page.
 - If the queue is shared or jobs remain stuck, contact the IT Team rather than changing shared print services.
+
+[TRIGGERS]
+printer paused, printer is paused, printer status paused
+[ANSWER]
+Troubleshooting steps for Printer Paused:
+- Open the printer queue and check whether it is paused; resume it only if you are authorized to do so.
+- Check the printer display for a paper, cover, or supply warning before retrying your own job.
+- If the queue is shared or the pause returns, contact the IT Team rather than changing shared print services.
 
 [TRIGGERS]
 paper jam, paper stuck in printer, printer jammed, paper trapped inside printer, jam error
@@ -589,7 +594,7 @@ Troubleshooting steps for Paper Jam:
 - If paper is torn, the jam is inside a restricted area, or the printer is hot, stop and contact an authorized printer support person.
 
 [TRIGGERS]
-paper misfeed, paper feeding wrong, printer paper not feeding, printer pulls multiple sheets, paper feed error, paper size mismatch
+paper misfeed, paper feeding wrong, printer paper not feeding, paper feed error, paper size mismatch
 [ANSWER]
 Troubleshooting steps for Paper Misfeed:
 - Remove and reload the paper neatly.
@@ -598,13 +603,29 @@ Troubleshooting steps for Paper Misfeed:
 - If the feed error continues, contact the IT Team or printer support provider.
 
 [TRIGGERS]
-faded printing, printer prints blank pages, blurry print, streaks on page, poor print quality, lines on printout, printer ink issue, light or faded printing, blank or blurry pages
+printer pulls multiple sheets, printer feeds multiple pages, printer picks up multiple sheets
 [ANSWER]
-Troubleshooting steps for Light, Faded, or Blurry Printing:
+Troubleshooting steps for Printer Pulls Multiple Sheets:
+- Remove the paper stack, fan it gently, and reload it without exceeding the tray limit.
+- Adjust the tray guides so they touch the paper without bending it, and confirm the selected paper size matches the tray.
+- If multiple sheets continue feeding, stop printing and contact the IT Team or printer support provider.
+
+[TRIGGERS]
+light printing / printing quality issue, faded printing, streaks on page, poor print quality, lines on printout, printer ink issue, light or faded printing
+[ANSWER]
+Troubleshooting steps for Light Printing / Printing Quality Issue:
 - Check the printer's supplies and maintenance status on its display or approved management app.
 - Confirm that the selected paper type and print-quality settings are correct, then print one test page.
 - Do not shake or handle toner cartridges unless the model instructions permit it.
 - Contact printer support if the issue continues.
+
+[TRIGGERS]
+blank or blurry pages, printer prints blank pages, blurry print, blank pages printing
+[ANSWER]
+Troubleshooting steps for Blank or Blurry Pages:
+- Check whether the file looks correct in print preview and try one test page.
+- If pages are blank, check the printer's displayed supply or error status. If text is blurry, confirm the paper and print-quality settings.
+- If the problem continues, contact printer support with the printer model and a sample page if permitted.
 
 [TRIGGERS]
 low toner, printer toner error, replace toner cartridge, ink cartridge problem, printer cartridge warning, toner or ink warning
@@ -615,7 +636,15 @@ Troubleshooting steps for Toner or Ink Warning:
 - Do not force a cartridge or discard a shared cartridge without following company procedure.
 
 [TRIGGERS]
-printer wifi not connecting, wireless printer disconnected, network printer not found, printer wifi issue, printer network error, printer wifi or network issue
+toner error, toner error message, toner cartridge error
+[ANSWER]
+Troubleshooting steps for Toner Error:
+- Note the complete error message and printer model.
+- Check the printer's on-screen guidance for that model; do not force or remove a cartridge unless its instructions permit it.
+- If the error remains, contact the authorized printer support person.
+
+[TRIGGERS]
+printer wi-fi or network issue, printer wifi not connecting, wireless printer disconnected, network printer not found, printer wifi issue, printer network error, printer wifi or network issue
 [ANSWER]
 Troubleshooting steps for Printer Wi-Fi or Network Issue:
 - Confirm the printer and computer are connected to the approved company network, not a guest network.
@@ -633,13 +662,22 @@ Troubleshooting steps for Printer Driver or Add Printer Issue:
 - Avoid third-party driver download sites. Contact the IT Team if the printer is shared.
 
 [TRIGGERS]
-scanner not working, printer cannot scan, scan to computer failed, scanner not detected, multifunction printer scan issue
+scanner not working, printer cannot scan, scanner not detected, multifunction printer scan issue
 [ANSWER]
 Troubleshooting steps for Scanner Not Working:
 - Check that the printer is ready and that the correct scanner is selected in the approved scanning app.
 - If scanning over a network, confirm the computer and printer are on the approved company network.
 - Note any error shown on the device or app.
 - If the issue continues or the scanning app requests administrator permission, contact the IT Team.
+
+[TRIGGERS]
+scan to computer failed, scan to pc failed, scanned file not reaching computer, printer scan destination unavailable
+[ANSWER]
+Troubleshooting steps for Scan to Computer Failed:
+- Confirm the computer is turned on and selected as the scan destination on the printer or in the approved scanning app.
+- Check that the computer and printer are connected to the approved company network.
+- Reopen the approved scanning app and try one test scan, noting any error message.
+- If the computer is missing from the destination list or the issue continues, contact the IT Team with the printer name and error.
 
 [TRIGGERS]
 printer error code, printer display error, printer light blinking, printer warning message
@@ -664,7 +702,6 @@ Please select the Computer Issue category you need assistance with:
 startup & power, computer startup menu, pc power issue menu
 [ANSWER]
 Please select the Startup & Power question you need assistance with:
-- Computer Will Not Turn On
 - Battery or Charger Problem
 - Computer Shuts Down Unexpectedly
 
@@ -674,31 +711,25 @@ performance & freezing, computer performance menu, freezing issue menu
 Please select the Performance & Freezing question you need assistance with:
 - Slow Computer Performance
 - Computer Freezing
-- Computer Overheating
 
 [TRIGGERS]
 internet & computer wi-fi, computer wifi menu, computer network issue menu
 [ANSWER]
 Please select the Internet & Computer Wi-Fi question you need assistance with:
 - Wi-Fi Connection Issues
-- Wi-Fi Keeps Disconnecting
 - Internet Not Working
 
 [TRIGGERS]
 computer display, computer display menu, screen issue menu
 [ANSWER]
 Please select the Computer Display question you need assistance with:
-- Monitor No Signal
 - Computer Screen Is Black
-- Second Monitor Not Detected
 
 [TRIGGERS]
 system errors & security, computer security menu, system crash menu
 [ANSWER]
 Please select the System Errors & Security question you need assistance with:
 - Blue Screen or Stop Code
-- Virus or Suspicious Pop-up
-- USB Device Not Detected
 
 [TRIGGERS]
 slow computer performance, slow system, laggy computer, high background usage

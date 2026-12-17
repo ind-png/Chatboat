@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import BrandLogo from '@/components/BrandLogo';
 
@@ -13,15 +13,6 @@ export default function ForgotPasswordPage() {
   const [successMsg, setSuccessMsg] = useState('');
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState<'request' | 'reset' | 'done'>('request');
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
 
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -107,28 +98,10 @@ export default function ForgotPasswordPage() {
   const handleSubmit = step === 'request' ? handleResetPassword : handleUpdatePassword;
 
   return (
-    <div className="company-background-page min-h-screen bg-sky-50 text-slate-900 flex items-center justify-center p-4 font-sans select-none relative overflow-hidden portal-content-light">
+    <div className="company-background-page login-page-theme min-h-screen bg-transparent text-black flex items-center justify-center p-4 py-8 font-sans relative overflow-y-auto">
       <BrandLogo className="fixed right-3 top-3 z-50 sm:right-6 sm:top-5" />
-      {/* Dynamic Mouse Glow */}
-      <div 
-        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
-        style={{
-          background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.12), transparent 70%)`
-        }}
-      />
-
-      {/* Ambient Background Lights */}
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-to-b from-cyan-500/40 via-blue-600/30 to-transparent rounded-full blur-[110px] pointer-events-none" />
-      <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-cyan-400/25 rounded-full blur-[120px] pointer-events-none animate-pulse" />
-      <div className="absolute bottom-10 -right-20 w-[550px] h-[550px] bg-indigo-500/30 rounded-full blur-[130px] pointer-events-none animate-pulse" />
-      <div className="absolute inset-0 opacity-[0.07] pointer-events-none z-0" style={{ backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
-
-      <div className="relative z-10 w-full max-w-md my-8">
-        <div className="absolute -inset-1.5 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 rounded-[2.3rem] blur-2xl opacity-60 transition duration-1000" />
-        <div className="relative w-full bg-slate-900/85 backdrop-blur-3xl border border-cyan-500/30 rounded-[2rem] p-8 sm:p-10 shadow-[0_0_50px_rgba(0,0,0,0.9)] overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-4/5 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_15px_rgba(34,211,238,1)]" />
-
-          {/* Key Icon Header */}
+      <div className="relative z-10 w-full max-w-md">
+        <div className="w-full rounded-3xl border border-slate-800/90 bg-slate-900/80 p-8 shadow-[0_0_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
           <div className="flex justify-center mb-4">
             <div className="w-12 h-12 bg-slate-950 border border-cyan-400/50 rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.3)]">
               <svg className="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -144,14 +117,21 @@ export default function ForgotPasswordPage() {
 
           {/* Error Message Alert */}
           {errorMsg && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold text-center">
+            <div
+              role="alert"
+              className="login-notification mb-4 rounded-xl p-3 text-center text-xs font-bold"
+              style={{ backgroundColor: '#fef2f2', border: '1px solid #fca5a5' }}
+            >
               {errorMsg}
             </div>
           )}
 
-          {/* Success Message Alert */}
           {successMsg && (
-            <div className="mb-4 p-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold text-center">
+            <div
+              role="status"
+              className="login-notification mb-4 rounded-xl p-3 text-center text-xs font-bold"
+              style={{ backgroundColor: '#f0fdf4', border: '1px solid #86efac' }}
+            >
               {successMsg}
             </div>
           )}
