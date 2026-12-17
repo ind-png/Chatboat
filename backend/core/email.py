@@ -44,3 +44,7 @@ async def send_login_otp(recipient: str, otp: str) -> None:
 
 async def send_registration_otp(recipient: str, otp: str) -> None:
     await _send_otp_email(recipient, otp, "registration")
+
+
+async def send_password_reset_otp(recipient: str, otp: str) -> None:
+    await _send_otp_email(recipient, otp, "password reset")

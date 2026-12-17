@@ -80,13 +80,13 @@ The SMTP sender can be a personal Gmail account even when PostgreSQL is hosted u
 
 Set `FIRST_SUPERUSER_EMAIL` to the one owner email that receives initial admin access after proving mailbox ownership with the signup or login OTP. New signups with any other email are regular users; an existing admin can grant/revoke admin access in the user-management page. A migration removes the old hardcoded email-based admin grants.
 
-Sign-up sends an email verification code before creating a user account. The password is stored as a hash in a temporary pending-registration record; the user account is only created after the correct code is verified, and verification completes the initial login. Normal-user logins require a fresh email OTP; admin logins do not. After deploying these changes, run `python -m alembic upgrade head` from `backend` to add the OTP, pending-registration, and admin-role fields before restarting the API.
+Sign-up sends an email verification code before creating a user account. The password is stored as a hash in a temporary pending-registration record; the user account is only created after the correct code is verified, and verification completes the initial login. Normal-user logins require a fresh email OTP; admin logins do not. Forgot-password requests send a reset code through the configured SMTP account; reset codes expire after two minutes and lock after five incorrect attempts. Signed-in users can change their password from the profile menu. After deploying these changes, run `python -m alembic upgrade head` from `backend` to add the OTP, pending-registration, password-reset, and admin-role fields before restarting the API.
 
 Do not commit `.env` files or use the repository's local SQLite database in production. Ensure the Windows Firewall allows browser traffic to the frontend port (default `3000`); keep backend port `8000` private when the frontend's Next.js server proxies API requests.
 
 ## Known feature limits
 
 - User records, roles, tickets, and replies persist in PostgreSQL. Ticket and user lists load when their page opens and can be refreshed manually.
-- Password-reset email delivery is not configured; the page reports that instead of claiming a reset link was sent.
+- Password reset and account email verification require the SMTP settings above to be configured and reachable.
 - Live LAN scanning requires the application server or an authenticated scanner agent to be inside the target network, with an authorized Nmap scanner configured.
 - Nmap OS fingerprints may be estimates. The UI labels guesses and does not claim an exact OS when Nmap cannot confirm one.

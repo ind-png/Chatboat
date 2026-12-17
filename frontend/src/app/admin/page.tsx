@@ -10,6 +10,7 @@ import {
   Inbox,
 } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import ChangePasswordDialog from "@/components/ChangePasswordDialog";
 import {
   clearAuthSession,
   getAuthSessionValue,
@@ -27,6 +28,7 @@ export default function AdminPortalPage() {
   const [userEmail, setUserEmail] = useState("");
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [showChangePassword, setShowChangePassword] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [pendingQueriesCount, setPendingQueriesCount] = useState(0);
 
@@ -187,6 +189,12 @@ export default function AdminPortalPage() {
                     </div>
                   </div>
                   <button
+                    onClick={() => { setShowChangePassword(true); setShowProfileMenu(false); }}
+                    className="w-full py-2 mb-2 border border-cyan-500/40 text-cyan-300 text-xs font-black rounded-xl transition-all hover:bg-cyan-500/10"
+                  >
+                    Change Password
+                  </button>
+                  <button
                     onClick={handleSignOut}
                     className="w-full py-2 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-black rounded-xl transition-all active:scale-95 cursor-pointer"
                   >
@@ -286,6 +294,9 @@ export default function AdminPortalPage() {
           © {new Date().getFullYear()} Ind Sphinx Precision Ltd. All security protocols enforced.
         </p>
       </footer>
+      {showChangePassword && (
+        <ChangePasswordDialog onClose={() => setShowChangePassword(false)} />
+      )}
     </div>
   );
 }
