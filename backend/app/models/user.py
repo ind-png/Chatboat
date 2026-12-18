@@ -1,6 +1,5 @@
 import uuid
-from datetime import datetime
-from sqlalchemy import Column, String, Boolean, DateTime
+from sqlalchemy import Column, String, Boolean
 from app.db.session import Base
 
 class User(Base):
@@ -12,9 +11,3 @@ class User(Base):
     full_name = Column(String, nullable=True)
     is_active = Column(Boolean, default=True)
     is_superuser = Column(Boolean, default=False)
-    
-    # MFA & Password Reset fields
-    mfa_otp = Column(String, nullable=True)
-    mfa_otp_expires_at = Column(DateTime, nullable=True)
-    reset_token = Column(String, nullable=True)
-    reset_token_expires_at = Column(DateTime, nullable=True)

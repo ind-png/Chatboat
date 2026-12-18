@@ -44,6 +44,10 @@ export default function UserManagement() {
   const [users, setUsers] = useState<User[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [userToDelete, setUserToDelete] = useState<User | null>(null);
+  const [userToResetPassword, setUserToResetPassword] = useState<User | null>(null);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [resettingPassword, setResettingPassword] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: "success" | "danger" } | null>(null);
 
   const fetchUsers = async (showLoading = false) => {
@@ -162,6 +166,60 @@ export default function UserManagement() {
       );
     } finally {
       setUserToDelete(null);
+    }
+  };
+
+  const handleResetPassword = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!userToResetPassword) return;
+
+    if (newPassword.length < 8 || newPassword.length > 128) {
+      triggerToast("Password must be between 8 and 128 characters.", "danger");
+      return;
+    }
+    if (newPassword !== confirmNewPassword) {
+      triggerToast("Passwords do not match.", "danger");
+      return;
+    }
+
+    const token = getAuthSessionValue("access_token");
+    if (!token) {
+      triggerToast("Your admin session has expired. Please sign in again.", "danger");
+      return;
+    }
+
+    setResettingPassword(true);
+    try {
+      const response = await fetch("/api/users", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ id: userToResetPassword.id, password: newPassword }),
+      });
+      if (!response.ok) {
+        const data: unknown = await response.json().catch(() => null);
+        const detail =
+          typeof data === "object" && data !== null && "detail" in data && typeof data.detail === "string"
+            ? data.detail
+            : "Unable to reset this user's password.";
+        throw new Error(detail);
+      }
+
+      triggerToast(
+        `Password reset for ${userToResetPassword.email}. Share the temporary password securely.`,
+      );
+      setUserToResetPassword(null);
+      setNewPassword("");
+      setConfirmNewPassword("");
+    } catch (error) {
+      triggerToast(
+        error instanceof Error ? error.message : "Unable to reset this user's password.",
+        "danger",
+      );
+    } finally {
+      setResettingPassword(false);
     }
   };
 
@@ -474,15 +532,30 @@ export default function UserManagement() {
                           Locked
                         </span>
                       ) : (
-                        <button
-                          type="button"
-                          onClick={() => setUserToDelete(user)}
-                          className="destructive-action p-2 rounded-xl border transition-all cursor-pointer active:scale-95 shadow-sm"
-                          aria-label={`Delete user ${user.name}`}
-                          title="Delete User Account"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <div className="flex justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setUserToResetPassword(user);
+                              setNewPassword("");
+                              setConfirmNewPassword("");
+                            }}
+                            className="rounded-xl border border-cyan-500/40 p-2 text-cyan-300 transition-colors hover:bg-cyan-500/10"
+                            aria-label={`Reset password for ${user.name}`}
+                            title="Set a temporary password (no email sent)"
+                          >
+                            <Lock className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setUserToDelete(user)}
+                            className="destructive-action p-2 rounded-xl border transition-all cursor-pointer active:scale-95 shadow-sm"
+                            aria-label={`Delete user ${user.name}`}
+                            title="Delete User Account"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       )}
                     </td>
                   </tr>
@@ -530,6 +603,72 @@ export default function UserManagement() {
           </div>
         </div>
       </div>
+
+      {userToResetPassword &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="fixed inset-0 z-[1100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+            <section
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="admin-reset-password-title"
+              className="w-full max-w-md rounded-2xl border-2 border-cyan-300 bg-slate-900 p-6 shadow-2xl"
+            >
+              <h3 id="admin-reset-password-title" className="mb-2 text-lg font-black text-white">
+                Reset User Password
+              </h3>
+              <p className="mb-5 text-sm text-slate-300">
+                Set a temporary password for {userToResetPassword.email}. No email or verification code will be sent.
+              </p>
+              <form onSubmit={handleResetPassword} className="space-y-4">
+                <label className="block text-xs font-semibold text-slate-300">
+                  TEMPORARY PASSWORD
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    minLength={8}
+                    maxLength={128}
+                    required
+                    value={newPassword}
+                    onChange={(event) => setNewPassword(event.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  />
+                </label>
+                <label className="block text-xs font-semibold text-slate-300">
+                  CONFIRM TEMPORARY PASSWORD
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    minLength={8}
+                    maxLength={128}
+                    required
+                    value={confirmNewPassword}
+                    onChange={(event) => setConfirmNewPassword(event.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950/60 px-4 py-3 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                  />
+                </label>
+                <div className="flex justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    disabled={resettingPassword}
+                    onClick={() => setUserToResetPassword(null)}
+                    className="rounded-xl border border-slate-600 px-4 py-2 text-xs font-bold text-slate-300 transition-colors hover:bg-slate-800 disabled:opacity-50"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={resettingPassword}
+                    className="rounded-xl bg-cyan-500 px-4 py-2 text-xs font-black text-slate-950 transition-colors hover:bg-cyan-400 disabled:opacity-50"
+                  >
+                    {resettingPassword ? "Resetting..." : "Reset Password"}
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>,
+          document.body,
+        )}
 
       {/* Creative Delete Confirmation Modal */}
       {userToDelete &&

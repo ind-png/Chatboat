@@ -24,7 +24,6 @@ async def create_first_superuser() -> None:
                 full_name="System Administrator",
                 is_active=True,
                 is_superuser=True,
-                is_verified=True,
             )
             db.add(admin_user)
             await db.commit()

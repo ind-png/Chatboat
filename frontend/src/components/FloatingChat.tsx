@@ -71,7 +71,7 @@ function createWelcomeChatSession(time: string): ChatSession {
 /**
  * Intelligent renderer for Bot Messages:
  * - Bold actionable header
- * - Selection menus rendered as Gemini cards with dots (NO 1 2 3 4 numbers)
+ * - Selection menus rendered as cards with dots (NO 1 2 3 4 numbers)
  * - Troubleshooting steps rendered with clean bullet dots (•), normal text, NO cards
  * - Interactive follow-up options with direct ticket opening
  */
@@ -158,7 +158,7 @@ function BotMessageRenderer({
         </div>
       )}
 
-      {/* Selection Menu: Rendered as Gemini cards with dots (NO 1 2 3 4 numbers) */}
+      {/* Selection Menu: Rendered as cards with dots (NO 1 2 3 4 numbers) */}
       {isMenu && listItems.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 justify-items-start">
           {listItems.map((item, idx) => (

@@ -17,7 +17,6 @@ export default function UserPortalPage() {
   const router = useRouter();
   const [userName, setUserName] = useState("");
   const [userEmail, setUserEmail] = useState("");
-  const [isEmailVerified, setIsEmailVerified] = useState(false);
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -65,7 +64,6 @@ export default function UserPortalPage() {
           setAuthSessionValue("userName", verifiedName);
           setUserEmail(verifiedEmail);
           setUserName(verifiedName);
-          setIsEmailVerified(Boolean(user.is_verified));
           setIsLoggedIn(true);
           setIsAuthorized(true);
         }

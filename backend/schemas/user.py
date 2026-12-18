@@ -10,7 +10,6 @@ class UserBase(BaseModel):
     full_name: Optional[str] = Field(default=None, max_length=255)
     is_active: bool = True
     is_superuser: bool = False
-    is_verified: bool = False
 
 
 class UserCreate(UserBase):
@@ -23,7 +22,6 @@ class UserUpdate(BaseModel):
     password: Optional[str] = Field(default=None, min_length=8, max_length=128)
     is_active: Optional[bool] = None
     is_superuser: Optional[bool] = None
-    is_verified: Optional[bool] = None
 
 
 class UserResponse(UserBase):
@@ -43,21 +41,6 @@ class Token(BaseModel):
 
 class TokenPayload(BaseModel):
     sub: Optional[str] = None
-
-
-class VerifyOTPRequest(BaseModel):
-    email: EmailStr
-    otp: str = Field(pattern=r"^\d{6}$")
-
-
-class PasswordResetRequest(BaseModel):
-    email: EmailStr
-
-
-class ResetPasswordRequest(BaseModel):
-    email: EmailStr
-    otp: str = Field(pattern=r"^\d{6}$")
-    new_password: str = Field(min_length=8, max_length=128)
 
 
 class ChangePasswordRequest(BaseModel):

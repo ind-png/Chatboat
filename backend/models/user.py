@@ -54,36 +54,6 @@ class User(Base):
         default=False,
         nullable=False,
     )
-    is_verified: Mapped[bool] = mapped_column(
-        Boolean,
-        default=False,
-        nullable=False,
-    )
-    mfa_otp_hash: Mapped[Optional[str]] = mapped_column(
-        String(64),
-        nullable=True,
-    )
-    mfa_otp_expires_at: Mapped[Optional[datetime]] = mapped_column(
-        DateTime(timezone=True),
-        nullable=True,
-    )
-    mfa_otp_attempts: Mapped[int] = mapped_column(
-        default=0,
-        nullable=False,
-    )
-    password_reset_otp_hash: Mapped[Optional[str]] = mapped_column(
-        String(64),
-        nullable=True,
-    )
-    password_reset_otp_expires_at: Mapped[Optional[datetime]] = mapped_column(
-        DateTime(timezone=True),
-        nullable=True,
-    )
-    password_reset_otp_attempts: Mapped[int] = mapped_column(
-        default=0,
-        nullable=False,
-    )
-
     # Timestamps & Auditing
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

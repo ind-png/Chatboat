@@ -34,11 +34,33 @@ export async function GET(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
-    const { id, isAdmin } = await req.json();
-    if (typeof id !== "string" || typeof isAdmin !== "boolean") {
-      return NextResponse.json({ detail: "User ID and admin status are required." }, { status: 400 });
+    const body: unknown = await req.json();
+    if (typeof body !== "object" || body === null || !("id" in body) || typeof body.id !== "string") {
+      return NextResponse.json({ detail: "A valid user ID is required." }, { status: 400 });
     }
-    return backendRequest(req, `/users/${encodeURIComponent(id)}`, { is_superuser: isAdmin });
+
+    if ("isAdmin" in body && typeof body.isAdmin === "boolean" && !("password" in body)) {
+      return backendRequest(req, `/users/${encodeURIComponent(body.id)}`, {
+        is_superuser: body.isAdmin,
+      });
+    }
+
+    if (
+      "password" in body
+      && typeof body.password === "string"
+      && body.password.length >= 8
+      && body.password.length <= 128
+      && !("isAdmin" in body)
+    ) {
+      return backendRequest(req, `/users/${encodeURIComponent(body.id)}`, {
+        password: body.password,
+      });
+    }
+
+    return NextResponse.json(
+      { detail: "Provide either a valid admin status or a password of 8 to 128 characters." },
+      { status: 400 },
+    );
   } catch {
     return NextResponse.json({ detail: "The user update request is invalid." }, { status: 400 });
   }

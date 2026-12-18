@@ -70,13 +70,9 @@ After deploying code changes, rebuild the frontend (`Set-Location .\frontend; np
 
 The backend must be able to reach PostgreSQL. Configure `backend\.env` with:
 
-- `DATABASE_URL` with the managed PostgreSQL connection URL
+- `DATABASE_URL` with the PostgreSQL connection URL (managed or local)
 - `SECRET_KEY` with a generated, private signing secret
 - `FIRST_SUPERUSER_EMAIL` and `FIRST_SUPERUSER_PASSWORD` for the first administrator
-- `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, and the sender Gmail in `SMTP_USERNAME` and `SMTP_FROM_EMAIL`
-- `SMTP_PASSWORD` with that sender account's Google App Password (not its regular Google password)
-
-The SMTP sender can be a personal Gmail account even when PostgreSQL is hosted under a different company account. These credentials are independent. Keep them only in `backend\.env`, which must not be committed.
 
 ## LAN access without internet
 
@@ -91,20 +87,36 @@ Invoke-RestMethod -Uri http://127.0.0.1:3000/api/chat -Method Post -ContentType 
 Other features are not fully offline in the current deployment:
 
 - The FastAPI backend uses `DATABASE_URL`; if it points to Supabase, login, account data, tickets, and other database-backed features need internet access. For offline operation, migrate/restore the database to PostgreSQL reachable on the VM or LAN and point `DATABASE_URL` to it. Production configuration rejects SQLite.
-- Signup, normal-user login verification, and password reset send email. They need an SMTP service reachable on the LAN; a public Gmail SMTP server is unavailable when internet is disconnected.
-- The admin chatbot uses Gemini and therefore needs internet. It has no local-model fallback in this deployment.
+- Signup and login use the local API and database directly; they no longer depend on email or SMTP. Signed-in users can change their password. For forgotten passwords, an administrator can set a temporary password from User Management; no email or verification code is sent.
 
-Thus, LAN access makes the employee FAQ chatbot usable offline, but making every backend feature work offline requires replacing each cloud dependency with a LAN/local service before disconnecting internet. Do not expose port `8000` to client PCs or the public internet.
+Thus, LAN access and a reachable local PostgreSQL database allow the application features to work without internet. Do not expose port `8000` to client PCs or the public internet.
 
-Set `FIRST_SUPERUSER_EMAIL` to the one owner email that receives initial admin access after proving mailbox ownership with the signup or login OTP. New signups with any other email are regular users; an existing admin can grant/revoke admin access in the user-management page. A migration removes the old hardcoded email-based admin grants.
+### Moving the database to local PostgreSQL
 
-Sign-up sends an email verification code before creating a user account. The password is stored as a hash in a temporary pending-registration record; the user account is only created after the correct code is verified, and verification completes the initial login. Normal-user logins require a fresh email OTP; admin logins do not. Forgot-password requests send a reset code through the configured SMTP account; reset codes expire after two minutes and lock after five incorrect attempts. Signed-in users can change their password from the profile menu. After deploying these changes, run `python -m alembic upgrade head` from `backend` to add the OTP, pending-registration, password-reset, and admin-role fields before restarting the API.
+The backend already supports a local PostgreSQL server; no source-code change is needed for the database switch. Keep Supabase unchanged until the local copy has been restored and tested.
+
+On the VM, copy the verified custom-format database backup to the Administrator desktop. Create a separate local database and restore the app's `public` schema; replace the backup filename below with the exact filename on the VM:
+
+```powershell
+& 'C:\Program Files\PostgreSQL\18\bin\createdb.exe' -h 127.0.0.1 -p 5432 -U postgres --password chatboat_offline
+& 'C:\Program Files\PostgreSQL\18\bin\pg_restore.exe' -h 127.0.0.1 -p 5432 -U postgres --password --no-owner --no-acl --exit-on-error --single-transaction --dbname chatboat_offline 'C:\Users\Administrator\Desktop\<BACKUP_FILENAME>'
+```
+
+Both commands prompt for the local PostgreSQL password. Verify the tables and application data in `chatboat_offline` before changing `backend\.env`. Then set `DATABASE_URL` to the local address, for example `postgresql://postgres:<URL_ENCODED_PASSWORD>@127.0.0.1:5432/chatboat_offline`, and restart only the backend:
+
+```powershell
+pm2 restart chatboat-backend
+```
+
+URL-encode special characters in the database password (for example, `@` becomes `%40`). Keep the password and backup out of Git; do not delete the Supabase database until the local deployment has been tested.
+
+Create the initial administrator using `FIRST_SUPERUSER_EMAIL` and `FIRST_SUPERUSER_PASSWORD` with the backend's `initial_data.py` script. Public sign-up always creates a regular user; it cannot grant administrator access by using the configured email. An existing administrator can grant or revoke admin access in the user-management page.
+
+Sign-up and login use email/password credentials only; no email service is required. Signed-in users can change their password from the profile menu. If a user forgets their password, an administrator can set a temporary password in User Management and share it securely. After deploying these changes, run `python -m alembic upgrade head` from `backend` before restarting the API; this removes the obsolete OTP columns and pending-registration table.
 
 Do not commit `.env` files or use the repository's local SQLite database in production. Ensure the Windows Firewall allows browser traffic to the frontend port (default `3000`); keep backend port `8000` private when the frontend's Next.js server proxies API requests.
 
 ## Known feature limits
 
 - User records, roles, tickets, and replies persist in PostgreSQL. Ticket and user lists load when their page opens and can be refreshed manually.
-- Password reset and account email verification require the SMTP settings above to be configured and reachable.
-- Live LAN scanning requires the application server or an authenticated scanner agent to be inside the target network, with an authorized Nmap scanner configured.
-- Nmap OS fingerprints may be estimates. The UI labels guesses and does not claim an exact OS when Nmap cannot confirm one.
+- Self-service password reset is not available; users who forget their password must contact the company administrator.
