@@ -41,10 +41,18 @@ export default function UserPortalPage() {
         const response = await fetch("/api/users/me", {
           headers: { Authorization: `Bearer ${token}` },
           cache: "no-store",
+          signal: AbortSignal.timeout(5000),
         });
         const user = await response.json();
         if (!response.ok) {
           clearAuthSession();
+          if (response.status >= 500) {
+            if (active) {
+              setIsLoggedIn(false);
+              setIsAuthorized(true);
+            }
+            return;
+          }
           if (active) setIsAuthorized(false);
           router.replace("/login");
           return;
@@ -63,8 +71,10 @@ export default function UserPortalPage() {
         }
       } catch {
         clearAuthSession();
-        if (active) setIsAuthorized(false);
-        router.replace("/login");
+        if (active) {
+          setIsLoggedIn(false);
+          setIsAuthorized(true);
+        }
       }
     };
 
