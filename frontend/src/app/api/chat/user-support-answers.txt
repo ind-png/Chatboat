@@ -29,6 +29,19 @@ Please select the IT support category you need assistance with:
 • SAP ERP Issues
 ####################################################################MAIN LIST ENDED#############################################################
 
+######################################################################IT TEAM###################################################################
+[TRIGGERS]
+IT Team, IT team list, IT member list, IT staff, IT team contacts, IT extensions, support team, show IT team
+[ANSWER]
+**Meet your IT Team**
+• **Ashwani Kumar** — Ext. 192
+• **Parveen Kumar** — Ext. 265
+• **Lucky Mehan** — Ext. 298
+• **Surjeet Singh** — Ext. 256
+• **Virender Guleria** — Ext. 158
+• **Harish Kumar** — Ext. 258
+• **Sagar Verma** — Extension not listed
+
 ######################################################################HARDWARE ISSUES###############################################################
 [TRIGGERS]
 hardware, hardware issue, Hardware Issues, hardware menu, hardware help, hardware support, hardware problem, hardware problems, hardware list

@@ -48,6 +48,7 @@ const quickTopicOptions = [
   "Printer Issues",
   "Computer Issues",
   "SAP / ERP Issues",
+  "IT Team",
 ];
 
 function createChatSessionId(): string {
