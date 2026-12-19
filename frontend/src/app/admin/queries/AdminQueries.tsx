@@ -594,20 +594,18 @@ export default function AdminQueries() {
                   {resolvedWithinSla !== null && (
                     <div
                       className={`mt-3 flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-extrabold ${
-                        resolvedWithinSla
+                        resolvedWithinSla.withinSla
                           ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-300"
                           : "border-rose-400/40 bg-rose-500/10 text-rose-300"
                       }`}
                     >
-                      {resolvedWithinSla ? (
+                      {resolvedWithinSla.withinSla ? (
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
                       ) : (
                         <AlertTriangle className="h-4 w-4 shrink-0" />
                       )}
                       <span>
-                        {resolvedWithinSla
-                          ? "Query resolved within time"
-                          : "Query resolution time exceeded"}
+                        Query resolved in {resolvedWithinSla.elapsedMinutes} min
                       </span>
                     </div>
                   )}

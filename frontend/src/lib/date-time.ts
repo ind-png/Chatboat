@@ -24,13 +24,16 @@ export function formatLocalDateTime(
 export function isWithinTicketResolutionSla(
   submittedAt: string,
   repliedAt: string | null | undefined,
-): boolean | null {
+): { elapsedMinutes: number; withinSla: boolean } | null {
   if (!repliedAt) return null;
 
   const submitted = parseTimestamp(submittedAt);
   const replied = parseTimestamp(repliedAt);
   if (!submitted || !replied || replied < submitted) return null;
 
-  const elapsedMinutes = (replied.getTime() - submitted.getTime()) / 60_000;
-  return elapsedMinutes <= TICKET_RESOLUTION_SLA_MINUTES;
+  const elapsedMinutes = Math.floor((replied.getTime() - submitted.getTime()) / 60_000);
+  return {
+    elapsedMinutes,
+    withinSla: elapsedMinutes <= TICKET_RESOLUTION_SLA_MINUTES,
+  };
 }
