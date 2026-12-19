@@ -121,7 +121,7 @@ export default function UserPortalPage() {
   const avatarLetter = displayName.charAt(0).toUpperCase();
 
   return (
-    <div className="company-background-page min-h-screen bg-sky-50 text-slate-900 font-sans relative overflow-hidden flex flex-col justify-between">
+    <div className="company-background-page min-h-screen bg-sky-50 text-slate-900 font-sans relative overflow-x-clip flex flex-col justify-between">
       {/* Dynamic Ambient Background Glow */}
       <div
         className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-500"
@@ -131,7 +131,7 @@ export default function UserPortalPage() {
       />
 
       {/* Header */}
-      <header className="relative z-20 border-b border-blue-200 bg-white">
+      <header className="sticky top-0 z-30 border-b border-blue-200 bg-white">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-white border-2 border-blue-500 rounded-2xl flex items-center justify-center shadow-sm">
