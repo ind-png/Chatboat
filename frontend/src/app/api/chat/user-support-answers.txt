@@ -33,14 +33,13 @@ Please select the IT support category you need assistance with:
 [TRIGGERS]
 IT Team, IT team list, IT member list, IT staff, IT team contacts, IT extensions, support team, show IT team
 [ANSWER]
-**Meet your IT Team**
 • **Ashwani Kumar** — Ext. 192
 • **Parveen Kumar** — Ext. 265
 • **Lucky Mehan** — Ext. 298
 • **Surjeet Singh** — Ext. 256
 • **Virender Guleria** — Ext. 158
 • **Harish Kumar** — Ext. 258
-• **Sagar Verma** — Extension not listed
+• **Sagar Verma** — Ext. 158
 
 ######################################################################HARDWARE ISSUES###############################################################
 [TRIGGERS]
@@ -449,7 +448,7 @@ Troubleshooting steps for Website Not Loading:
 - If only a company site is affected or a security warning appears, do not bypass the warning. Contact the IT Team with the site address and error.
 
 [TRIGGERS]
-blue screen, blue screen or stop code, computer blue screen, windows crashed, bsod, blue screen error, blue screen errors, blue screen issue, blue screen issues, bsod issue, bsod issues, pc restarted unexpectedly, stop code, stop error, critical process died, blue screen crash
+blue screen,blue dump,Blue dump,Blue Dump, blue screen or stop code, computer blue screen, windows crashed, bsod, blue screen error, blue screen errors, blue screen issue, blue screen issues, bsod issue, bsod issues, pc restarted unexpectedly, stop code, stop error, critical process died, blue screen crash
 [ANSWER]
 Troubleshooting steps for Blue Screen or Stop Code:
 - Write down the stop code shown on the blue screen and note what was happening just before it appeared.
