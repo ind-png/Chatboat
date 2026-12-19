@@ -32,6 +32,7 @@ interface Ticket {
   status: "Pending" | "In Progress" | "Remote Connected" | "Resolved";
   resolutionNotes?: string;
   createdAt: string;
+  updatedAt?: string;
 }
 
 interface UserSupportDeskProps {
@@ -524,8 +525,11 @@ export default function UserSupportDesk({ userName, userEmail }: UserSupportDesk
                   )}
 
                   {/* Date footer */}
-                  <div className="mt-2 text-[10px] text-slate-500 font-mono">
-                    Submitted: {formatLocalDateTime(ticket.createdAt)}
+                  <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-[10px] text-slate-500 font-mono">
+                    <span>Submitted: {formatLocalDateTime(ticket.createdAt)}</span>
+                    {ticket.resolutionNotes && (
+                      <span>IT team replied: {formatLocalDateTime(ticket.updatedAt)}</span>
+                    )}
                   </div>
                 </div>
               );

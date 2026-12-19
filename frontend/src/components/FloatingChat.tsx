@@ -19,6 +19,7 @@ import {
   UserRound,
   LockKeyhole,
   ArrowRight,
+  LogOut,
 } from "lucide-react";
 
 interface Message {
@@ -260,9 +261,10 @@ export default function FloatingChat({
   isAuthenticated = false,
 }: FloatingChatProps) {
   const router = useRouter();
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(role === "user");
   const [showHistory, setShowHistory] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showClearConfirmation, setShowClearConfirmation] = useState(false);
   const [chatDeletedNotice, setChatDeletedNotice] = useState(false);
   const [showLoginRequiredNotice, setShowLoginRequiredNotice] = useState(false);
@@ -284,6 +286,7 @@ export default function FloatingChat({
   const [activeSessionId, setActiveSessionId] = useState<string>("session-1");
   const [inputQuery, setInputQuery] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
 
   const activeSession = sessions.find((s) => s.id === activeSessionId) || sessions[0];
   const displayTitle = role === "user" ? "Welcome to IT Chatboat (Saarthi)" : title;
@@ -305,11 +308,22 @@ export default function FloatingChat({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
         setIsOpen(false);
+        setShowProfileMenu(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
+        setShowProfileMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const getCurrentTime = () => {
     return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -602,12 +616,37 @@ export default function FloatingChat({
               <div className="flex items-center gap-2 sm:gap-3">
                 {showProfileStatus && !authLoading && (
                   user ? (
-                    <div
-                      className="flex max-w-44 items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-bold text-slate-700"
-                      title={user.email}
-                    >
-                      <UserRound className="h-4 w-4 shrink-0 text-blue-600" />
-                      <span className="truncate">{user.full_name || user.email}</span>
+                    <div className="relative" ref={profileMenuRef}>
+                      <button
+                        type="button"
+                        onClick={() => setShowProfileMenu((visible) => !visible)}
+                        aria-expanded={showProfileMenu}
+                        aria-haspopup="menu"
+                        className="flex max-w-44 items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-blue-400 hover:bg-blue-50"
+                        title={user.email}
+                      >
+                        <UserRound className="h-4 w-4 shrink-0 text-blue-600" />
+                        <span className="truncate">{user.full_name || user.email}</span>
+                      </button>
+                      {showProfileMenu && (
+                        <div
+                          role="menu"
+                          className="absolute right-0 top-full z-50 mt-2 w-52 rounded-xl border border-sky-200 bg-white p-2 shadow-lg"
+                        >
+                          <div className="truncate px-3 py-2 text-xs font-semibold text-slate-500">
+                            {user.email}
+                          </div>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={logout}
+                            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-bold text-rose-700 transition-colors hover:bg-rose-50"
+                          >
+                            <LogOut className="h-4 w-4" />
+                            Sign Out
+                          </button>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <button

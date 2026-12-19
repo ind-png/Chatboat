@@ -131,19 +131,19 @@ export default function UserPortalPage() {
       />
 
       {/* Header */}
-      <header className="relative z-20 border-b border-cyan-500/30 bg-slate-900/50 backdrop-blur-2xl">
+      <header className="relative z-20 border-b border-blue-200 bg-white">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-slate-950 border-2 border-cyan-400/80 rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.4)]">
-              <ShieldCheck className="w-5 h-5 text-cyan-300" />
+            <div className="w-10 h-10 bg-white border-2 border-blue-500 rounded-2xl flex items-center justify-center shadow-sm">
+              <ShieldCheck className="w-5 h-5 text-slate-900" />
             </div>
             
-            {/* IND SPHINX (CYAN) + USER PORTAL (WHITE BADGE) */}
+            {/* IND SPHINX + USER PORTAL */}
             <div className="flex items-center gap-2">
-              <span className="text-sm font-black tracking-widest text-cyan-300 uppercase">
+              <span className="text-sm font-black tracking-widest text-slate-900 uppercase">
                 IND SPHINX
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/40 text-sm font-black tracking-widest text-white uppercase shadow-[0_0_12px_rgba(255,255,255,0.3)]">
+              <span className="px-2.5 py-1 rounded-lg bg-white border border-blue-500 text-sm font-black tracking-widest text-slate-900 uppercase shadow-sm">
                 USER PORTAL
               </span>
             </div>
@@ -157,7 +157,7 @@ export default function UserPortalPage() {
               {isLoggedIn ? (
                 <button
                   onClick={() => setShowProfileMenu(!showProfileMenu)}
-                  className="w-10 h-10 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center font-black text-slate-950 shadow-[0_0_20px_rgba(6,182,212,0.5)] border-2 border-cyan-200 hover:scale-105 active:scale-95 transition-all"
+                  className="w-10 h-10 rounded-2xl flex items-center justify-center border-2 border-blue-500 bg-white font-black text-slate-900 shadow-sm transition-all hover:bg-blue-50 hover:scale-105 active:scale-95"
                 >
                   {avatarLetter}
                 </button>
@@ -172,27 +172,27 @@ export default function UserPortalPage() {
               )}
 
               {isLoggedIn && showProfileMenu && (
-                <div className="absolute right-0 mt-3 w-64 bg-slate-900/95 border-2 border-cyan-500/40 rounded-2xl p-4 shadow-[0_10px_35px_rgba(0,0,0,0.9)] backdrop-blur-2xl z-50">
-                  <div className="pb-3 border-b border-slate-800 mb-3">
-                    <div className="text-[10px] text-slate-400 font-black uppercase tracking-wider">
+                <div className="absolute right-0 z-50 mt-3 w-64 rounded-2xl border-2 border-blue-500 bg-white p-4 shadow-[0_10px_35px_rgba(0,0,0,0.25)]">
+                  <div className="mb-3 border-b border-blue-200 pb-3">
+                    <div className="text-[10px] font-black uppercase tracking-wider text-slate-500">
                       LOGGED IN USER
                     </div>
-                    <div className="text-sm font-extrabold text-white mt-1 capitalize truncate">
+                    <div className="mt-1 truncate text-sm font-extrabold capitalize text-slate-900">
                       {displayName}
                     </div>
-                    <div className="text-xs text-cyan-400 font-bold mt-0.5 truncate">
+                    <div className="mt-0.5 truncate text-xs font-bold text-blue-700">
                       {userEmail || "user@indsphinx.com"}
                     </div>
                   </div>
                   <button
                     onClick={() => { setShowChangePassword(true); setShowProfileMenu(false); }}
-                    className="w-full py-2 mb-2 border border-cyan-500/40 text-cyan-300 text-xs font-black rounded-xl transition-all hover:bg-cyan-500/10"
+                    className="mb-2 w-full rounded-xl border border-blue-300 py-2 text-xs font-black text-slate-900 transition-all hover:bg-blue-50"
                   >
                     Change Password
                   </button>
                   <button
                     onClick={handleSignOut}
-                    className="w-full py-2 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-black rounded-xl transition-all active:scale-95"
+                    className="w-full rounded-xl border border-rose-300 bg-rose-50 py-2 text-xs font-black text-rose-700 transition-all hover:bg-rose-100 active:scale-95"
                   >
                     Sign Out
                   </button>
