@@ -2,11 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import {
-  formatLocalDateTime,
-  getTicketTiming,
-  TICKET_RESOLUTION_SLA_MINUTES,
-} from "@/lib/date-time";
+import { formatLocalDateTime } from "@/lib/date-time";
 import { getAuthSessionValue } from "@/lib/auth-session";
 import {
   Inbox,
@@ -399,9 +395,6 @@ export default function AdminQueries() {
             {filteredTickets.map((ticket) => {
               const isResolved = ticket.status === "Resolved";
               const isReplying = activeReplyId === ticket.id;
-              const timing = ticket.resolutionNotes
-                ? getTicketTiming(ticket.createdAt, ticket.updatedAt)
-                : null;
 
               return (
                 <div
@@ -592,27 +585,6 @@ export default function AdminQueries() {
                       <span>IT team replied: {formatLocalDateTime(ticket.updatedAt)}</span>
                     )}
                   </div>
-                  {timing && (
-                    <div
-                      className={`mt-3 flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-extrabold ${
-                        timing.withinSla
-                          ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-300"
-                          : "border-rose-400/40 bg-rose-500/10 text-rose-300"
-                      }`}
-                    >
-                      {timing.withinSla ? (
-                        <CheckCircle2 className="h-4 w-4 shrink-0" />
-                      ) : (
-                        <AlertTriangle className="h-4 w-4 shrink-0" />
-                      )}
-                      <span>
-                        Query resolved in {timing.elapsedMinutes} min
-                        {timing.withinSla
-                          ? " — within SLA"
-                          : ` — ${TICKET_RESOLUTION_SLA_MINUTES}-minute SLA exceeded`}
-                      </span>
-                    </div>
-                  )}
                 </div>
               );
             })}
